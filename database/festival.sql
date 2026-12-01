@@ -2,8 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict vOfyxnUbdmoAXlHv31IhmJYKN3bhWBpnd9d5qnBbk4owa7DA93kOz6VMxvS0R5s
-
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
@@ -450,6 +448,4 @@ REVOKE USAGE ON SCHEMA public FROM PUBLIC;
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict vOfyxnUbdmoAXlHv31IhmJYKN3bhWBpnd9d5qnBbk4owa7DA93kOz6VMxvS0R5s
 
