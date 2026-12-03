@@ -1,28 +1,47 @@
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import "./App.css";
-import GuestLayout from "./layouts/GuestLayout";
-import AdminLayout from "./layouts/AdminLayout";
-import Home from "./pages/Home";
-import NotFound from "./pages/NotFound";
+import AdminLayout from "./layout/AdminLayout";
+import MainLayout from "./layout/MainLayout";
+import ConcertDetailPage from "./pages/ConcertDetailPage";
+import ConcertsPage from "./pages/ConcertsPage";
+import MyProgramPage from "./pages/MyProgramPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import ArtistPage from "./pages/admin/ArtistPage";
+import ArtistsPage from "./pages/admin/ArtistsPage";
+import ConcertFormPage from "./pages/admin/ConcertFormPage";
+import CreateAccountPage from "./pages/auth/CreateAccountPage";
+import LoginPage from "./pages/auth/LoginPage";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<GuestLayout />}>
-          <Route index element={<Home />} />
-          <Route path="login" element={<h1>Login</h1>} />
-          <Route path="create-account" element={<h1>Create account</h1>} />
-          <Route path="concerts" element={<h1>Concerts</h1>} />
-          <Route path="concerts/:id" element={<h1>Concert</h1>} />
-          <Route path="my-program" element={<h1>My program</h1>} />
+        <Route element={<MainLayout />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="create-account" element={<CreateAccountPage />} />
+
+          <Route index element={<Navigate to="/concerts" replace />} />
+          <Route path="concerts" element={<ConcertsPage />} />
+          <Route path="concerts/:id" element={<ConcertDetailPage />} />
+          <Route path="my-program" element={<MyProgramPage />} />
+
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         <Route path="admin" element={<AdminLayout />}>
-          <Route index element={<h1>Admin</h1>} />
+          <Route index element={<Navigate to="artists" replace />} />
+          <Route path="artists" element={<ArtistsPage />} />
+          <Route path="artists/new" element={<ArtistPage />} />
+          <Route path="artists/:id" element={<ArtistPage />} />
+          <Route
+            path="artists/:id/concerts/new"
+            element={<ConcertFormPage />}
+          />
+          <Route
+            path="artists/:id/concerts/:concertId"
+            element={<ConcertFormPage />}
+          />
         </Route>
-
-        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

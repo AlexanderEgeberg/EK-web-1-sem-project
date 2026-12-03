@@ -3,9 +3,8 @@ import { Outlet } from "react-router";
 function AdminLayout() {
   return (
     <>
-      {/* TBD header */}
+      {/* TBD: admin layout? */}
       <Outlet />
-      {/* TBD footer? */}
     </>
   );
 }
