@@ -1,0 +1,27 @@
+info:
+  name: read created artist
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: http://localhost:3000/artists/{{artistId}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+        test("kan finde den oprettede artist", function () {
+          expect(res.body.name).to.equal("Bruno Bandet");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,32 @@
+info:
+  name: add unknown concert
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: http://localhost:3000/guests/1/program
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "concert_id": 99999
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 404", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

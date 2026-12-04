@@ -1,0 +1,29 @@
+info:
+  name: get single artist
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:3000/artists/1
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+        test("artist 1 er Aphaca fra Denmark", function () {
+          expect(res.body.id).to.equal(1);
+          expect(res.body.name).to.equal("Aphaca");
+          expect(res.body.country).to.equal("Denmark");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

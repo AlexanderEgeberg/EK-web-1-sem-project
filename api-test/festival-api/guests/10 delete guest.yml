@@ -1,0 +1,23 @@
+info:
+  name: delete guest
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: http://localhost:3000/guests/{{guestId}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 204", function () {
+          expect(res.status).to.equal(204);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

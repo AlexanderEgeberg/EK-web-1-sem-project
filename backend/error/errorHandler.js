@@ -12,10 +12,17 @@ export default function (err, req, res, next) {
   let message = err.message || "Something went wrong";
   let error = err.error || "Internal server error";
 
+  if (err.name === "ZodError") {
+    statusCode = 400;
+    message = err.issues;
+  }
+
   if (statusCode === 404) {
     error = "Not found";
   } else if (statusCode === 400) {
     error = "Bad request";
+  } else if (statusCode === 409) {
+    error = "Conflict";
   }
 
   res.status(statusCode).json({

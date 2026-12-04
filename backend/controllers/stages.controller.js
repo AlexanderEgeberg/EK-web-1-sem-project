@@ -1,5 +1,5 @@
 import * as stagesRepository from "../repositories/stages.repository.js";
-import HTTPError from "../util/HTTPError.js";
+import HTTPError from "../error/HTTPError.js";
 
 export const getAll = async (req, res) => {
   res.json(await stagesRepository.getAll());

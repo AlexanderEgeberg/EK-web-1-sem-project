@@ -1,5 +1,5 @@
 import * as guestsRepository from "../repositories/guests.repository.js";
-import HTTPError from "../util/HTTPError.js";
+import HTTPError from "../error/HTTPError.js";
 import { CreateGuestDto, UpdatedGuestDto } from "../dto/guests.dto.js";
 
 export async function getAll(req, res) {
