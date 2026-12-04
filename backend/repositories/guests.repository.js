@@ -1,25 +1,45 @@
 import { pool } from "../db.js";
 
 export const getAll = async () => {
-  const { rows } = await pool.query("SELECT * FROM guests ORDER BY id ASC ");
+  const { rows } = await pool.query(/*sql*/ `select guests.id,
+    guests.first_name,
+    guests.last_name,
+    guests.email,
+    wristband.type as wristband
+    from guests
+    left join wristband
+    on guests.wristband_id = wristband.id
+    order by guests.id`);
+
   return rows;
 };
 
 export const getById = async (id) => {
-  const { rows } = await pool.query("SELECT * FROM guests WHERE id = $1", [id]);
+  const { rows } = await pool.query(
+    /*sql*/ `select guests.id,
+    guests.first_name,
+    guests.last_name,
+    guests.email,
+    wristband.type as wristband
+    from guests
+    left join wristband
+    on guests.wristband_id = wristband.id
+    where guests.id = $1`,
+    [id],
+  );
+
   return rows[0];
 };
 
 export async function createGuest(guest) {
   const result = await pool.query(
-    /*sql*/
-    `INSERT INTO guests (first_name, last_name, email, wristband_id)
-     VALUES ($1, $2, $3, $4)
-     RETURNING *`,
+    /*sql*/ `insert into guests (first_name, last_name, email, wristband_id)
+     values ($1, $2, $3, $4)
+     returning id`,
     [guest.first_name, guest.last_name, guest.email, guest.wristband_id],
   );
 
-  return result.rows[0];
+  return getById(result.rows[0].id);
 }
 
 export async function updateGuest(guest) {
@@ -28,7 +48,13 @@ export async function updateGuest(guest) {
      SET first_name = $1, last_name = $2, email = $3, wristband_id = $4
      WHERE id = $5
      RETURNING id`,
-    [guest.first_name, guest.last_name, guest.email, guest.wristband_id, guest.id],
+    [
+      guest.first_name,
+      guest.last_name,
+      guest.email,
+      guest.wristband_id,
+      guest.id,
+    ],
   );
 
   if (!result.rows[0]) return undefined;
