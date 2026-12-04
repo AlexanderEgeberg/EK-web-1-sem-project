@@ -1,0 +1,40 @@
+info:
+  name: update concert
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: http://localhost:3000/concerts/{{concertId}}
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "artist_id": 2,
+        "stage_id": 3,
+        "starts_at": "2025-07-05T22:00:00",
+        "ends_at": "2025-07-05T23:00:00"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+        test("returnerer den ændrede koncert", function () {
+          expect(res.body.artist_id).to.equal(2);
+          expect(res.body.stage_id).to.equal(3);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

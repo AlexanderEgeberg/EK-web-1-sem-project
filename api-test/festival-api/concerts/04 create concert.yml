@@ -1,0 +1,43 @@
+info:
+  name: create concert
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/concerts
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "artist_id": 1,
+        "stage_id": 2,
+        "starts_at": "2025-07-05T20:00:00",
+        "ends_at": "2025-07-05T21:00:00"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("concertId", res.body.id);
+    - type: tests
+      code: |-
+        test("status er 201", function () {
+          expect(res.status).to.equal(201);
+        });
+
+        test("returnerer den nye koncert med id", function () {
+          expect(res.body.id).to.be.a("number");
+          expect(res.body.artist_id).to.equal(1);
+          expect(res.body.stage_id).to.equal(2);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

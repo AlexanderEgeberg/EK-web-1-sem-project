@@ -1,0 +1,23 @@
+info:
+  name: delete concert in a program
+  type: http
+  seq: 14
+
+http:
+  method: DELETE
+  url: http://localhost:3000/concerts/1
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 409", function () {
+          expect(res.status).to.equal(409);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

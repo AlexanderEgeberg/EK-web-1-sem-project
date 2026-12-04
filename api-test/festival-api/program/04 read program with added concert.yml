@@ -1,0 +1,28 @@
+info:
+  name: read program with added concert
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: http://localhost:3000/guests/1/program
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+        test("koncerten er tilføjet til programmet", function () {
+          const ids = res.body.map((c) => c.id);
+          expect(ids).to.include(2);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

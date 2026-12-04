@@ -1,0 +1,34 @@
+info:
+  name: create concert with unknown artist
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: http://localhost:3000/concerts
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "artist_id": 99999,
+        "stage_id": 2,
+        "starts_at": "2025-07-05T20:00:00"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 404", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
