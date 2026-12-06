@@ -73,6 +73,19 @@ ALTER TABLE public.artists ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
+-- Name: artist_genre; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.artist_genre (
+    artist_id integer NOT NULL,
+    genre_id integer NOT NULL
+);
+
+
+ALTER TABLE public.artist_genre OWNER TO postgres;
+
+
+--
 -- TOC entry 221 (class 1259 OID 41372)
 -- Name: concerts; Type: TABLE; Schema: public; Owner: postgres
 --
@@ -95,6 +108,32 @@ ALTER TABLE public.concerts OWNER TO postgres;
 
 ALTER TABLE public.concerts ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME public.concerts_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: genres; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.genres (
+    id integer NOT NULL,
+    genre character varying(60) NOT NULL
+);
+
+
+ALTER TABLE public.genres OWNER TO postgres;
+
+--
+-- Name: genres_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+ALTER TABLE public.genres ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.genres_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -178,23 +217,23 @@ ALTER TABLE public.stages ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 --
 -- TOC entry 229 (class 1259 OID 41550)
--- Name: wristband; Type: TABLE; Schema: public; Owner: postgres
+-- Name: wristbands; Type: TABLE; Schema: public; Owner: postgres
 --
 
-CREATE TABLE public.wristband (
+CREATE TABLE public.wristbands (
     id integer NOT NULL,
     type character varying(60) NOT NULL
 );
 
 
-ALTER TABLE public.wristband OWNER TO postgres;
+ALTER TABLE public.wristbands OWNER TO postgres;
 
 --
 -- TOC entry 228 (class 1259 OID 41549)
 -- Name: wristband_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
-ALTER TABLE public.wristband ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+ALTER TABLE public.wristbands ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME public.wristband_id_seq
     START WITH 1
     INCREMENT BY 1
@@ -336,6 +375,229 @@ INSERT INTO public.artists OVERRIDING SYSTEM VALUE VALUES (123, 'Nana Benz du To
 INSERT INTO public.artists OVERRIDING SYSTEM VALUE VALUES (124, 'HiTech', 'United States', 'HiTech are a trio from Detroit who make fast, energetic ghettotech music. Their shows mix rap, electronic beats and nonstop party energy. Bring your dancing shoes.');
 INSERT INTO public.artists OVERRIDING SYSTEM VALUE VALUES (125, 'Debbie Clubs', 'Denmark', 'Debbie Clubs is a Danish DJ known for energetic club sets. The music jumps between genres but always keeps the dancefloor moving. A perfect way to keep the party going late into the night.');
 INSERT INTO public.artists OVERRIDING SYSTEM VALUE VALUES (126, 'The Chisel', 'United Kingdom', 'The Chisel are a London punk band playing fast, furious street-punk anthems. Their songs are short, loud and full of working-class pride. Expect fists in the air and shouted choruses.');
+
+
+--
+-- Data for Name: genres; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (1, 'Pop');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (2, 'Rock');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (3, 'Indie');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (4, 'Rap');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (5, 'R&B');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (6, 'Electronic');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (7, 'Metal');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (8, 'Punk');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (9, 'Folk');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (10, 'Jazz');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (11, 'Soul');
+INSERT INTO public.genres OVERRIDING SYSTEM VALUE VALUES (12, 'Country');
+
+
+--
+-- Data for Name: artist_genre; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO public.artist_genre VALUES (1, 6);
+INSERT INTO public.artist_genre VALUES (2, 3);
+INSERT INTO public.artist_genre VALUES (2, 1);
+INSERT INTO public.artist_genre VALUES (3, 8);
+INSERT INTO public.artist_genre VALUES (3, 2);
+INSERT INTO public.artist_genre VALUES (4, 6);
+INSERT INTO public.artist_genre VALUES (5, 1);
+INSERT INTO public.artist_genre VALUES (5, 8);
+INSERT INTO public.artist_genre VALUES (6, 9);
+INSERT INTO public.artist_genre VALUES (7, 4);
+INSERT INTO public.artist_genre VALUES (8, 3);
+INSERT INTO public.artist_genre VALUES (9, 3);
+INSERT INTO public.artist_genre VALUES (9, 2);
+INSERT INTO public.artist_genre VALUES (10, 6);
+INSERT INTO public.artist_genre VALUES (10, 1);
+INSERT INTO public.artist_genre VALUES (11, 8);
+INSERT INTO public.artist_genre VALUES (12, 1);
+INSERT INTO public.artist_genre VALUES (12, 5);
+INSERT INTO public.artist_genre VALUES (13, 1);
+INSERT INTO public.artist_genre VALUES (14, 9);
+INSERT INTO public.artist_genre VALUES (14, 1);
+INSERT INTO public.artist_genre VALUES (15, 6);
+INSERT INTO public.artist_genre VALUES (15, 11);
+INSERT INTO public.artist_genre VALUES (16, 8);
+INSERT INTO public.artist_genre VALUES (17, 4);
+INSERT INTO public.artist_genre VALUES (18, 3);
+INSERT INTO public.artist_genre VALUES (18, 1);
+INSERT INTO public.artist_genre VALUES (19, 3);
+INSERT INTO public.artist_genre VALUES (19, 2);
+INSERT INTO public.artist_genre VALUES (20, 2);
+INSERT INTO public.artist_genre VALUES (20, 7);
+INSERT INTO public.artist_genre VALUES (21, 1);
+INSERT INTO public.artist_genre VALUES (22, 1);
+INSERT INTO public.artist_genre VALUES (22, 6);
+INSERT INTO public.artist_genre VALUES (23, 6);
+INSERT INTO public.artist_genre VALUES (23, 1);
+INSERT INTO public.artist_genre VALUES (24, 9);
+INSERT INTO public.artist_genre VALUES (24, 1);
+INSERT INTO public.artist_genre VALUES (25, 5);
+INSERT INTO public.artist_genre VALUES (26, 4);
+INSERT INTO public.artist_genre VALUES (27, 2);
+INSERT INTO public.artist_genre VALUES (28, 3);
+INSERT INTO public.artist_genre VALUES (28, 2);
+INSERT INTO public.artist_genre VALUES (29, 10);
+INSERT INTO public.artist_genre VALUES (29, 4);
+INSERT INTO public.artist_genre VALUES (29, 11);
+INSERT INTO public.artist_genre VALUES (30, 12);
+INSERT INTO public.artist_genre VALUES (30, 4);
+INSERT INTO public.artist_genre VALUES (31, 7);
+INSERT INTO public.artist_genre VALUES (31, 2);
+INSERT INTO public.artist_genre VALUES (32, 1);
+INSERT INTO public.artist_genre VALUES (32, 6);
+INSERT INTO public.artist_genre VALUES (33, 3);
+INSERT INTO public.artist_genre VALUES (33, 2);
+INSERT INTO public.artist_genre VALUES (34, 8);
+INSERT INTO public.artist_genre VALUES (34, 2);
+INSERT INTO public.artist_genre VALUES (35, 4);
+INSERT INTO public.artist_genre VALUES (35, 2);
+INSERT INTO public.artist_genre VALUES (35, 1);
+INSERT INTO public.artist_genre VALUES (36, 1);
+INSERT INTO public.artist_genre VALUES (36, 10);
+INSERT INTO public.artist_genre VALUES (37, 4);
+INSERT INTO public.artist_genre VALUES (38, 10);
+INSERT INTO public.artist_genre VALUES (38, 4);
+INSERT INTO public.artist_genre VALUES (39, 8);
+INSERT INTO public.artist_genre VALUES (39, 6);
+INSERT INTO public.artist_genre VALUES (40, 7);
+INSERT INTO public.artist_genre VALUES (41, 9);
+INSERT INTO public.artist_genre VALUES (41, 2);
+INSERT INTO public.artist_genre VALUES (42, 2);
+INSERT INTO public.artist_genre VALUES (43, 9);
+INSERT INTO public.artist_genre VALUES (44, 6);
+INSERT INTO public.artist_genre VALUES (44, 1);
+INSERT INTO public.artist_genre VALUES (45, 9);
+INSERT INTO public.artist_genre VALUES (45, 12);
+INSERT INTO public.artist_genre VALUES (46, 4);
+INSERT INTO public.artist_genre VALUES (47, 4);
+INSERT INTO public.artist_genre VALUES (47, 6);
+INSERT INTO public.artist_genre VALUES (48, 9);
+INSERT INTO public.artist_genre VALUES (49, 2);
+INSERT INTO public.artist_genre VALUES (50, 3);
+INSERT INTO public.artist_genre VALUES (50, 9);
+INSERT INTO public.artist_genre VALUES (51, 1);
+INSERT INTO public.artist_genre VALUES (51, 5);
+INSERT INTO public.artist_genre VALUES (52, 4);
+INSERT INTO public.artist_genre VALUES (53, 3);
+INSERT INTO public.artist_genre VALUES (53, 2);
+INSERT INTO public.artist_genre VALUES (54, 7);
+INSERT INTO public.artist_genre VALUES (55, 9);
+INSERT INTO public.artist_genre VALUES (56, 3);
+INSERT INTO public.artist_genre VALUES (56, 1);
+INSERT INTO public.artist_genre VALUES (57, 6);
+INSERT INTO public.artist_genre VALUES (58, 11);
+INSERT INTO public.artist_genre VALUES (59, 7);
+INSERT INTO public.artist_genre VALUES (60, 4);
+INSERT INTO public.artist_genre VALUES (60, 9);
+INSERT INTO public.artist_genre VALUES (61, 9);
+INSERT INTO public.artist_genre VALUES (62, 4);
+INSERT INTO public.artist_genre VALUES (63, 10);
+INSERT INTO public.artist_genre VALUES (64, 6);
+INSERT INTO public.artist_genre VALUES (65, 2);
+INSERT INTO public.artist_genre VALUES (66, 1);
+INSERT INTO public.artist_genre VALUES (66, 9);
+INSERT INTO public.artist_genre VALUES (67, 6);
+INSERT INTO public.artist_genre VALUES (68, 6);
+INSERT INTO public.artist_genre VALUES (69, 6);
+INSERT INTO public.artist_genre VALUES (69, 9);
+INSERT INTO public.artist_genre VALUES (70, 3);
+INSERT INTO public.artist_genre VALUES (71, 6);
+INSERT INTO public.artist_genre VALUES (72, 6);
+INSERT INTO public.artist_genre VALUES (73, 5);
+INSERT INTO public.artist_genre VALUES (73, 1);
+INSERT INTO public.artist_genre VALUES (74, 12);
+INSERT INTO public.artist_genre VALUES (74, 1);
+INSERT INTO public.artist_genre VALUES (75, 4);
+INSERT INTO public.artist_genre VALUES (75, 6);
+INSERT INTO public.artist_genre VALUES (76, 1);
+INSERT INTO public.artist_genre VALUES (76, 6);
+INSERT INTO public.artist_genre VALUES (77, 1);
+INSERT INTO public.artist_genre VALUES (77, 6);
+INSERT INTO public.artist_genre VALUES (78, 4);
+INSERT INTO public.artist_genre VALUES (79, 1);
+INSERT INTO public.artist_genre VALUES (79, 2);
+INSERT INTO public.artist_genre VALUES (80, 7);
+INSERT INTO public.artist_genre VALUES (80, 6);
+INSERT INTO public.artist_genre VALUES (81, 7);
+INSERT INTO public.artist_genre VALUES (81, 9);
+INSERT INTO public.artist_genre VALUES (82, 6);
+INSERT INTO public.artist_genre VALUES (83, 4);
+INSERT INTO public.artist_genre VALUES (84, 1);
+INSERT INTO public.artist_genre VALUES (84, 6);
+INSERT INTO public.artist_genre VALUES (85, 1);
+INSERT INTO public.artist_genre VALUES (85, 5);
+INSERT INTO public.artist_genre VALUES (85, 9);
+INSERT INTO public.artist_genre VALUES (86, 6);
+INSERT INTO public.artist_genre VALUES (86, 1);
+INSERT INTO public.artist_genre VALUES (87, 1);
+INSERT INTO public.artist_genre VALUES (87, 5);
+INSERT INTO public.artist_genre VALUES (88, 4);
+INSERT INTO public.artist_genre VALUES (89, 2);
+INSERT INTO public.artist_genre VALUES (90, 10);
+INSERT INTO public.artist_genre VALUES (90, 6);
+INSERT INTO public.artist_genre VALUES (91, 9);
+INSERT INTO public.artist_genre VALUES (91, 8);
+INSERT INTO public.artist_genre VALUES (92, 7);
+INSERT INTO public.artist_genre VALUES (93, 1);
+INSERT INTO public.artist_genre VALUES (93, 6);
+INSERT INTO public.artist_genre VALUES (94, 1);
+INSERT INTO public.artist_genre VALUES (95, 9);
+INSERT INTO public.artist_genre VALUES (96, 7);
+INSERT INTO public.artist_genre VALUES (96, 8);
+INSERT INTO public.artist_genre VALUES (97, 1);
+INSERT INTO public.artist_genre VALUES (98, 1);
+INSERT INTO public.artist_genre VALUES (98, 9);
+INSERT INTO public.artist_genre VALUES (99, 9);
+INSERT INTO public.artist_genre VALUES (100, 1);
+INSERT INTO public.artist_genre VALUES (100, 5);
+INSERT INTO public.artist_genre VALUES (101, 4);
+INSERT INTO public.artist_genre VALUES (102, 6);
+INSERT INTO public.artist_genre VALUES (102, 9);
+INSERT INTO public.artist_genre VALUES (103, 1);
+INSERT INTO public.artist_genre VALUES (104, 1);
+INSERT INTO public.artist_genre VALUES (104, 6);
+INSERT INTO public.artist_genre VALUES (104, 5);
+INSERT INTO public.artist_genre VALUES (105, 2);
+INSERT INTO public.artist_genre VALUES (105, 6);
+INSERT INTO public.artist_genre VALUES (106, 3);
+INSERT INTO public.artist_genre VALUES (107, 11);
+INSERT INTO public.artist_genre VALUES (108, 9);
+INSERT INTO public.artist_genre VALUES (108, 1);
+INSERT INTO public.artist_genre VALUES (109, 1);
+INSERT INTO public.artist_genre VALUES (109, 6);
+INSERT INTO public.artist_genre VALUES (110, 9);
+INSERT INTO public.artist_genre VALUES (111, 5);
+INSERT INTO public.artist_genre VALUES (111, 11);
+INSERT INTO public.artist_genre VALUES (112, 4);
+INSERT INTO public.artist_genre VALUES (113, 5);
+INSERT INTO public.artist_genre VALUES (113, 1);
+INSERT INTO public.artist_genre VALUES (114, 8);
+INSERT INTO public.artist_genre VALUES (115, 1);
+INSERT INTO public.artist_genre VALUES (115, 3);
+INSERT INTO public.artist_genre VALUES (115, 6);
+INSERT INTO public.artist_genre VALUES (116, 3);
+INSERT INTO public.artist_genre VALUES (116, 1);
+INSERT INTO public.artist_genre VALUES (117, 6);
+INSERT INTO public.artist_genre VALUES (118, 5);
+INSERT INTO public.artist_genre VALUES (118, 1);
+INSERT INTO public.artist_genre VALUES (119, 9);
+INSERT INTO public.artist_genre VALUES (120, 6);
+INSERT INTO public.artist_genre VALUES (121, 3);
+INSERT INTO public.artist_genre VALUES (121, 2);
+INSERT INTO public.artist_genre VALUES (122, 12);
+INSERT INTO public.artist_genre VALUES (122, 9);
+INSERT INTO public.artist_genre VALUES (123, 9);
+INSERT INTO public.artist_genre VALUES (123, 6);
+INSERT INTO public.artist_genre VALUES (124, 6);
+INSERT INTO public.artist_genre VALUES (124, 4);
+INSERT INTO public.artist_genre VALUES (125, 6);
+INSERT INTO public.artist_genre VALUES (126, 8);
 
 
 --
@@ -1515,14 +1777,14 @@ INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (8, 'Rising', 70);
 --
 -- TOC entry 3877 (class 0 OID 41550)
 -- Dependencies: 229
--- Data for Name: wristband; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: wristbands; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.wristband OVERRIDING SYSTEM VALUE VALUES (1, 'Partout');
-INSERT INTO public.wristband OVERRIDING SYSTEM VALUE VALUES (2, 'Wednesday');
-INSERT INTO public.wristband OVERRIDING SYSTEM VALUE VALUES (3, 'Thursday');
-INSERT INTO public.wristband OVERRIDING SYSTEM VALUE VALUES (4, 'Friday');
-INSERT INTO public.wristband OVERRIDING SYSTEM VALUE VALUES (5, 'Saturday');
+INSERT INTO public.wristbands OVERRIDING SYSTEM VALUE VALUES (1, 'Partout');
+INSERT INTO public.wristbands OVERRIDING SYSTEM VALUE VALUES (2, 'Wednesday');
+INSERT INTO public.wristbands OVERRIDING SYSTEM VALUE VALUES (3, 'Thursday');
+INSERT INTO public.wristbands OVERRIDING SYSTEM VALUE VALUES (4, 'Friday');
+INSERT INTO public.wristbands OVERRIDING SYSTEM VALUE VALUES (5, 'Saturday');
 
 
 --
@@ -1546,6 +1808,13 @@ SELECT pg_catalog.setval('public.concerts_id_seq', 142, true);
 --
 -- TOC entry 3887 (class 0 OID 0)
 -- Dependencies: 224
+-- Name: guests_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.genres_id_seq', 12, true);
+
+
+--
 -- Name: guests_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -1580,6 +1849,14 @@ ALTER TABLE ONLY public.artists
 
 
 --
+-- Name: artist_genre artist_genre_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.artist_genre
+    ADD CONSTRAINT artist_genre_pkey PRIMARY KEY (artist_id, genre_id);
+
+
+--
 -- TOC entry 3698 (class 2606 OID 41404)
 -- Name: artists artists_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
@@ -1595,6 +1872,22 @@ ALTER TABLE ONLY public.artists
 
 ALTER TABLE ONLY public.concerts
     ADD CONSTRAINT concerts_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: genres genres_genre_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.genres
+    ADD CONSTRAINT genres_genre_key UNIQUE (genre);
+
+
+--
+-- Name: genres genres_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.genres
+    ADD CONSTRAINT genres_pkey PRIMARY KEY (id);
 
 
 --
@@ -1652,19 +1945,35 @@ ALTER TABLE ONLY public.stages
 
 --
 -- TOC entry 3714 (class 2606 OID 41557)
--- Name: wristband wristband_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: wristbands wristband_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
-ALTER TABLE ONLY public.wristband
+ALTER TABLE ONLY public.wristbands
     ADD CONSTRAINT wristband_pkey PRIMARY KEY (id);
 
 
 --
--- Name: wristband wristband_type_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: wristbands wristband_type_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
-ALTER TABLE ONLY public.wristband
+ALTER TABLE ONLY public.wristbands
     ADD CONSTRAINT wristband_type_key UNIQUE (type);
+
+
+--
+-- Name: artist_genre artist_genre_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.artist_genre
+    ADD CONSTRAINT artist_genre_artist_id_fkey FOREIGN KEY (artist_id) REFERENCES public.artists(id);
+
+
+--
+-- Name: artist_genre artist_genre_genre_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.artist_genre
+    ADD CONSTRAINT artist_genre_genre_id_fkey FOREIGN KEY (genre_id) REFERENCES public.genres(id);
 
 
 --
@@ -1709,7 +2018,7 @@ ALTER TABLE ONLY public.program
 --
 
 ALTER TABLE ONLY public.guests
-    ADD CONSTRAINT guests_wristband_id_fkey FOREIGN KEY (wristband_id) REFERENCES public.wristband(id);
+    ADD CONSTRAINT guests_wristband_id_fkey FOREIGN KEY (wristband_id) REFERENCES public.wristbands(id);
 
 
 --
