@@ -1,6 +1,6 @@
 import * as guestsRepository from "../repositories/guests.repository.js";
 import * as programRepository from "../repositories/programs.repository.js";
-import * as programService from "../services/program.services.js";
+import * as programService from "../services/program.service.js";
 import HTTPError from "../error/HTTPError.js";
 import { ProgramItemDto } from "../dto/programs.dto.js";
 

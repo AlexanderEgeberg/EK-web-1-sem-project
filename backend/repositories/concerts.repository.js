@@ -61,3 +61,16 @@ export async function deleteConcert(id) {
 
   return result.rowCount;
 }
+
+export async function artistHasOverlap(concert) {
+  const result = await pool.query(
+    /*sql*/ `select id from concerts
+    where artist_id = $1
+      and starts_at < $3
+      and ends_at > $2
+      and id <> $4`,
+    [concert.artist_id, concert.starts_at, concert.ends_at, concert.id ?? 0],
+  );
+
+  return result.rows.length > 0;
+}
