@@ -1,11 +1,11 @@
 info:
-  name: add unknown concert
+  name: add concert for unknown guest
   type: http
-  seq: 7
+  seq: 8
 
 http:
   method: POST
-  url: http://localhost:3000/guests/1/program
+  url: http://localhost:3000/guests/99999/program
   headers:
     - name: Content-Type
       value: application/json
@@ -13,7 +13,7 @@ http:
     type: json
     data: |
       {
-        "concert_id": 99999
+        "concert_id": 145
       }
   auth: inherit
 

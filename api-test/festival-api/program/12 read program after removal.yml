@@ -1,7 +1,7 @@
 info:
   name: read program after removal
   type: http
-  seq: 10
+  seq: 12
 
 http:
   method: GET
@@ -18,7 +18,7 @@ runtime:
 
         test("koncerten er fjernet fra programmet", function () {
           const ids = res.body.map((c) => c.id);
-          expect(ids).to.not.include(2);
+          expect(ids).to.not.include(145);
         });
 
 settings:

@@ -13,7 +13,7 @@ http:
     type: json
     data: |
       {
-        "concert_id": 2
+        "concert_id": 145
       }
   auth: inherit
 
@@ -27,7 +27,7 @@ runtime:
 
         test("returnerer det nye program-punkt", function () {
           expect(res.body.guest_id).to.equal(1);
-          expect(res.body.concert_id).to.equal(2);
+          expect(res.body.concert_id).to.equal(145);
         });
 
 settings:

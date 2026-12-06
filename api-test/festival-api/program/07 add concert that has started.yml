@@ -1,7 +1,7 @@
 info:
-  name: add concert with invalid body
+  name: add concert that has started
   type: http
-  seq: 8
+  seq: 7
 
 http:
   method: POST
@@ -13,7 +13,7 @@ http:
     type: json
     data: |
       {
-        "concert_id": "abc"
+        "concert_id": 2
       }
   auth: inherit
 
@@ -21,8 +21,12 @@ runtime:
   scripts:
     - type: tests
       code: |-
-        test("status er 400", function () {
-          expect(res.status).to.equal(400);
+        test("status er 409", function () {
+          expect(res.status).to.equal(409);
+        });
+
+        test("afvises fordi koncerten er startet", function () {
+          expect(res.body.message).to.include("already started");
         });
 
 settings:

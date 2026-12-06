@@ -18,7 +18,7 @@ runtime:
 
         test("koncerten er tilføjet til programmet", function () {
           const ids = res.body.map((c) => c.id);
-          expect(ids).to.include(2);
+          expect(ids).to.include(145);
         });
 
 settings:

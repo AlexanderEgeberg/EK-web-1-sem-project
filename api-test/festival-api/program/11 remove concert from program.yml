@@ -1,11 +1,11 @@
 info:
   name: remove concert from program
   type: http
-  seq: 9
+  seq: 11
 
 http:
   method: DELETE
-  url: http://localhost:3000/guests/1/program/2
+  url: http://localhost:3000/guests/1/program/145
   auth: inherit
 
 runtime:

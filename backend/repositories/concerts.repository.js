@@ -1,16 +1,16 @@
 import { pool } from "../db.js";
 
-export const getAll = async () => {
+export async function getAll() {
   const { rows } = await pool.query("SELECT * FROM concerts ORDER BY id ASC ");
   return rows;
-};
+}
 
-export const getById = async (id) => {
+export async function getById(id) {
   const { rows } = await pool.query("SELECT * FROM concerts WHERE id = $1", [
     id,
   ]);
   return rows[0];
-};
+}
 
 export async function createConcert(concert) {
   const result = await pool.query(
@@ -60,4 +60,17 @@ export async function deleteConcert(id) {
   const result = await pool.query("DELETE FROM concerts WHERE id = $1", [id]);
 
   return result.rowCount;
+}
+
+export async function artistHasOverlap(concert) {
+  const result = await pool.query(
+    /*sql*/ `select id from concerts
+    where artist_id = $1
+      and starts_at < $3
+      and ends_at > $2
+      and id <> $4`,
+    [concert.artist_id, concert.starts_at, concert.ends_at, concert.id ?? 0],
+  );
+
+  return result.rows.length > 0;
 }

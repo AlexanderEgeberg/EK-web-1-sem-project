@@ -21,12 +21,27 @@ export async function getByGuestId(guestId) {
 
 export async function exists(programItem) {
   const result = await pool.query(
-    /*sql*/ `select 1 from program
+    /*sql*/ `select * from program
     where guest_id = $1 and concert_id = $2`,
     [programItem.guest_id, programItem.concert_id],
   );
 
-  return result.rowCount > 0;
+  return result.rows.length > 0;
+}
+
+export async function hasOverlap(programItem) {
+  const result = await pool.query(
+    /*sql*/ `select existing.id
+    from program
+    join concerts as existing on program.concert_id = existing.id
+    join concerts as new_concert on new_concert.id = $2
+    where program.guest_id = $1
+      and existing.starts_at < new_concert.ends_at
+      and existing.ends_at > new_concert.starts_at`,
+    [programItem.guest_id, programItem.concert_id],
+  );
+
+  return result.rows.length > 0;
 }
 
 export async function addToProgram(programItem) {

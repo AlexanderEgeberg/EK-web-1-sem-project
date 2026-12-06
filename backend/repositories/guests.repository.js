@@ -1,6 +1,6 @@
 import { pool } from "../db.js";
 
-export const getAll = async () => {
+export async function getAll() {
   const { rows } = await pool.query(/*sql*/ `select guests.id,
     guests.first_name,
     guests.last_name,
@@ -12,9 +12,9 @@ export const getAll = async () => {
     order by guests.id`);
 
   return rows;
-};
+}
 
-export const getById = async (id) => {
+export async function getById(id) {
   const { rows } = await pool.query(
     /*sql*/ `select guests.id,
     guests.first_name,
@@ -29,7 +29,7 @@ export const getById = async (id) => {
   );
 
   return rows[0];
-};
+}
 
 export async function createGuest(guest) {
   const result = await pool.query(
