@@ -5,10 +5,10 @@ export const getAll = async () => {
     guests.first_name,
     guests.last_name,
     guests.email,
-    wristband.type as wristband
+    wristbands.type as wristband
     from guests
-    left join wristband
-    on guests.wristband_id = wristband.id
+    left join wristbands
+    on guests.wristband_id = wristbands.id
     order by guests.id`);
 
   return rows;
@@ -20,10 +20,10 @@ export const getById = async (id) => {
     guests.first_name,
     guests.last_name,
     guests.email,
-    wristband.type as wristband
+    wristbands.type as wristband
     from guests
-    left join wristband
-    on guests.wristband_id = wristband.id
+    left join wristbands
+    on guests.wristband_id = wristbands.id
     where guests.id = $1`,
     [id],
   );
