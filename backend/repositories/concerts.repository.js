@@ -1,16 +1,16 @@
 import { pool } from "../db.js";
 
-export const getAll = async () => {
+export async function getAll() {
   const { rows } = await pool.query("SELECT * FROM concerts ORDER BY id ASC ");
   return rows;
-};
+}
 
-export const getById = async (id) => {
+export async function getById(id) {
   const { rows } = await pool.query("SELECT * FROM concerts WHERE id = $1", [
     id,
   ]);
   return rows[0];
-};
+}
 
 export async function createConcert(concert) {
   const result = await pool.query(
