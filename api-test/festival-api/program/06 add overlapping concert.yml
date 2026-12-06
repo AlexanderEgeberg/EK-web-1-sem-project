@@ -1,0 +1,36 @@
+info:
+  name: add overlapping concert
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:3000/guests/1/program
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "concert_id": 146
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status er 409", function () {
+          expect(res.status).to.equal(409);
+        });
+
+        test("afvises fordi koncerten overlapper", function () {
+          expect(res.body.message).to.include("overlaps");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

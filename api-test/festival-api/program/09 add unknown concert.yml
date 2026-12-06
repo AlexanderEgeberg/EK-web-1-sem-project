@@ -1,11 +1,20 @@
 info:
-  name: remove concert not in program
+  name: add unknown concert
   type: http
-  seq: 11
+  seq: 9
 
 http:
-  method: DELETE
-  url: http://localhost:3000/guests/1/program/2
+  method: POST
+  url: http://localhost:3000/guests/1/program
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "concert_id": 99999
+      }
   auth: inherit
 
 runtime:
