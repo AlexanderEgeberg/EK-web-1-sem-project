@@ -1,0 +1,21 @@
+info:
+  name: add genre to artist
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/artists/1/genres
+  body:
+    type: json
+    data: |-
+      {
+        "genre_id": 2
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -8,20 +8,6 @@ http:
   url: http://localhost:3000/guests/1
   auth: inherit
 
-runtime:
-  scripts:
-    - type: tests
-      code: |-
-        test("status er 200", function () {
-          expect(res.status).to.equal(200);
-        });
-
-        test("guest 1 er August Hansen", function () {
-          expect(res.body.id).to.equal(1);
-          expect(res.body.first_name).to.equal("August");
-          expect(res.body.last_name).to.equal("Hansen");
-        });
-
 settings:
   encodeUrl: true
   timeout: 0

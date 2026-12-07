@@ -1,12 +1,22 @@
 import * as concertsRepository from "../repositories/concerts.repository.js";
 import * as concertsService from "../services/concerts.service.js";
+import * as artistGenreRepository from "../repositories/artistGenres.repository.js";
 
 import HTTPError from "../error/HTTPError.js";
 import { CreateConcertDto, UpdatedConcertDto } from "../dto/concerts.dto.js";
 
 export async function getAll(req, res) {
-  const allconcerts = await concertsRepository.getAll();
-  res.json(allconcerts);
+  const allConcerts = await concertsRepository.getAll();
+  const artistGenres = await artistGenreRepository.getAll();
+
+  const concertsWithGenres = allConcerts.map((concert) => ({
+    ...concert,
+    genres: artistGenres
+      .filter((g) => g.artist_id === concert.artist_id)
+      .map((g) => ({ id: g.id, genre: g.genre })),
+  }));
+
+  res.json(concertsWithGenres);
 }
 
 export async function getById(req, res) {
@@ -16,7 +26,10 @@ export async function getById(req, res) {
       404,
       "Could not find concert with id: " + req.params.id,
     );
-  res.status(200).json(concert);
+
+  const genres = await artistGenreRepository.getByArtistId(concert.artist_id);
+
+  res.status(200).json({ ...concert, genres: genres });
 }
 
 export async function createConcert(req, res) {
