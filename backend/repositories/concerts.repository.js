@@ -1,15 +1,38 @@
 import { pool } from "../db.js";
 
 export async function getAll() {
-  const { rows } = await pool.query("SELECT * FROM concerts ORDER BY id ASC ");
-  return rows;
+  const result = await pool.query(/*sql*/ `select concerts.id,
+      concerts.artist_id,
+      concerts.stage_id,
+      concerts.starts_at,
+      concerts.ends_at,
+      artists.name as artist,
+      stages.name as stage
+    from concerts
+    join artists on concerts.artist_id = artists.id
+    join stages on concerts.stage_id = stages.id
+    order by concerts.starts_at`);
+
+  return result.rows;
 }
 
 export async function getById(id) {
-  const { rows } = await pool.query("SELECT * FROM concerts WHERE id = $1", [
-    id,
-  ]);
-  return rows[0];
+  const result = await pool.query(
+    /*sql*/ `select concerts.id,
+      concerts.artist_id,
+      concerts.stage_id,
+      concerts.starts_at,
+      concerts.ends_at,
+      artists.name as artist,
+      stages.name as stage
+    from concerts
+    join artists on concerts.artist_id = artists.id
+    join stages on concerts.stage_id = stages.id
+    where concerts.id = $1`,
+    [id],
+  );
+
+  return result.rows[0];
 }
 
 export async function createConcert(concert) {
