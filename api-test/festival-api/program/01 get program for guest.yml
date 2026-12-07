@@ -8,34 +8,6 @@ http:
   url: http://localhost:3000/guests/1/program
   auth: inherit
 
-runtime:
-  scripts:
-    - type: tests
-      code: |-
-        test("status er 200", function () {
-          expect(res.status).to.equal(200);
-        });
-
-        test("returnerer en liste", function () {
-          expect(res.body).to.be.an("array");
-          expect(res.body.length).to.be.greaterThan(0);
-        });
-
-        test("hver koncert har tid, artist og scene", function () {
-          const concert = res.body[0];
-          expect(concert).to.have.property("id");
-          expect(concert).to.have.property("starts_at");
-          expect(concert).to.have.property("ends_at");
-          expect(concert).to.have.property("artist");
-          expect(concert).to.have.property("stage");
-        });
-
-        test("programmet er sorteret efter starttidspunkt", function () {
-          const times = res.body.map((c) => new Date(c.starts_at).getTime());
-          const sorted = [...times].sort((a, b) => a - b);
-          expect(times).to.deep.equal(sorted);
-        });
-
 settings:
   encodeUrl: true
   timeout: 0

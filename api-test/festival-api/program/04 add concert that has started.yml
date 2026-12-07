@@ -1,0 +1,21 @@
+info:
+  name: add concert that has started
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/guests/1/program
+  body:
+    type: json
+    data: |-
+      {
+        "concert_id": 2
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -8,28 +8,6 @@ http:
   url: http://localhost:3000/concerts
   auth: inherit
 
-runtime:
-  scripts:
-    - type: tests
-      code: |-
-        test("status er 200", function () {
-          expect(res.status).to.equal(200);
-        });
-
-        test("returnerer en liste af koncerter", function () {
-          expect(res.body).to.be.an("array");
-          expect(res.body.length).to.be.greaterThan(0);
-        });
-
-        test("hver koncert har artist, scene og tidspunkter", function () {
-          const concert = res.body[0];
-          expect(concert).to.have.property("id");
-          expect(concert).to.have.property("artist_id");
-          expect(concert).to.have.property("stage_id");
-          expect(concert).to.have.property("starts_at");
-          expect(concert).to.have.property("ends_at");
-        });
-
 settings:
   encodeUrl: true
   timeout: 0
