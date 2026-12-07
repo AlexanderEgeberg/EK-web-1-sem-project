@@ -1,10 +1,21 @@
 import * as artistsRepository from "../repositories/artists.repository.js";
+import * as artistGenreRepository from "../repositories/artistGenres.repository.js";
+
 import HTTPError from "../error/HTTPError.js";
 import { CreateArtistDto, UpdatedArtistDto } from "../dto/artists.dto.js";
 
 export async function getAll(req, res) {
   const allArtists = await artistsRepository.getAll();
-  res.json(allArtists);
+  const artistGenres = await artistGenreRepository.getAll();
+
+  const artistsWithGenres = allArtists.map((artist) => ({
+    ...artist,
+    genres: artistGenres
+      .filter((genre) => genre.artist_id === artist.id)
+      .map((genre) => ({ id: genre.id, genre: genre.genre })),
+  }));
+
+  res.json(artistsWithGenres);
 }
 
 export async function getById(req, res) {
@@ -12,7 +23,10 @@ export async function getById(req, res) {
   if (!artist) {
     throw new HTTPError(404, "Could not find artist with id: " + req.params.id);
   }
-  res.status(200).json(artist);
+
+  const genres = await artistGenreRepository.getByArtistId(artist.id);
+
+  res.status(200).json({ ...artist, genres: genres });
 }
 
 export async function createArtist(req, res) {
