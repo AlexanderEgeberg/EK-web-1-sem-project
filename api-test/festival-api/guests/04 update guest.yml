@@ -1,0 +1,24 @@
+info:
+  name: update guest
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/guests/201
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "Ida",
+        "last_name": "Brunsen",
+        "email": "ida.brunsen.test@example.com",
+        "wristband_id": 4
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

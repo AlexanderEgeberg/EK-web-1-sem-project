@@ -1,0 +1,24 @@
+info:
+  name: create guest
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/guests
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "Ida",
+        "last_name": "Bruno",
+        "email": "ida.bruno.test@example.com",
+        "wristband_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,23 @@
+info:
+  name: update artist
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/artists/127
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bruno Bandet Remix",
+        "country": "Sverige",
+        "bio": "Opdateret af Bruno"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

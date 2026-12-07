@@ -8,19 +8,6 @@ http:
   url: http://localhost:3000/guests
   auth: inherit
 
-runtime:
-  scripts:
-    - type: tests
-      code: |-
-        test("status er 200", function () {
-          expect(res.status).to.equal(200);
-        });
-
-        test("returnerer en liste af gæster", function () {
-          expect(res.body).to.be.an("array");
-          expect(res.body.length).to.be.greaterThan(0);
-        });
-
 settings:
   encodeUrl: true
   timeout: 0

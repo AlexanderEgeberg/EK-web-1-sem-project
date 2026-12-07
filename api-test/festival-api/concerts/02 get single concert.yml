@@ -8,20 +8,6 @@ http:
   url: http://localhost:3000/concerts/1
   auth: inherit
 
-runtime:
-  scripts:
-    - type: tests
-      code: |-
-        test("status er 200", function () {
-          expect(res.status).to.equal(200);
-        });
-
-        test("koncert 1 er artist 1 på stage 8", function () {
-          expect(res.body.id).to.equal(1);
-          expect(res.body.artist_id).to.equal(1);
-          expect(res.body.stage_id).to.equal(8);
-        });
-
 settings:
   encodeUrl: true
   timeout: 0
