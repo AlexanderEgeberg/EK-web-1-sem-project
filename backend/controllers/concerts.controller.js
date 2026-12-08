@@ -5,16 +5,22 @@ import * as artistGenreRepository from "../repositories/artistGenres.repository.
 import HTTPError from "../error/HTTPError.js";
 import { CreateConcertDto, UpdatedConcertDto } from "../dto/concerts.dto.js";
 
+function buildConcert(concert, artistGenres) {
+  return {
+    ...concert,
+    genres: artistGenres
+      .filter((genre) => genre.artist_id === concert.artist_id)
+      .map((genre) => ({ id: genre.id, genre: genre.genre })),
+  };
+}
+
 export async function getAll(req, res) {
   const allConcerts = await concertsRepository.getAll();
   const artistGenres = await artistGenreRepository.getAll();
 
-  const concertsWithGenres = allConcerts.map((concert) => ({
-    ...concert,
-    genres: artistGenres
-      .filter((g) => g.artist_id === concert.artist_id)
-      .map((g) => ({ id: g.id, genre: g.genre })),
-  }));
+  const concertsWithGenres = allConcerts.map((concert) =>
+    buildConcert(concert, artistGenres),
+  );
 
   res.json(concertsWithGenres);
 }

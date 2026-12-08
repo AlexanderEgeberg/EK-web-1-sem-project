@@ -6,16 +6,7 @@ import { CreateArtistDto, UpdatedArtistDto } from "../dto/artists.dto.js";
 
 export async function getAll(req, res) {
   const allArtists = await artistsRepository.getAll();
-  const artistGenres = await artistGenreRepository.getAll();
-
-  const artistsWithGenres = allArtists.map((artist) => ({
-    ...artist,
-    genres: artistGenres
-      .filter((genre) => genre.artist_id === artist.id)
-      .map((genre) => ({ id: genre.id, genre: genre.genre })),
-  }));
-
-  res.json(artistsWithGenres);
+  res.json(allArtists);
 }
 
 export async function getById(req, res) {

@@ -12,9 +12,11 @@ async function checkConcert(concert) {
 
   if (new Date(concert.ends_at) <= new Date(concert.starts_at)) throw new HTTPError(400, "Concert must end after it starts");
 
-  if (await concertsRepository.artistHasOverlap(concert)) throw new HTTPError(409, "Artist already has a concert at this time");
+  const artistOverlaps = await concertsRepository.artistHasOverlap(concert);
+  if (artistOverlaps) throw new HTTPError(409, "Artist already has a concert at this time");
 
-  if (await concertsRepository.stageHasOverlap(concert)) throw new HTTPError(409, "Stage already has a concert at this time");
+  const stageOverlaps = await concertsRepository.stageHasOverlap(concert);
+  if (stageOverlaps) throw new HTTPError(409, "Stage already has a concert at this time");
 }
 
 export async function createConcert(concert) {

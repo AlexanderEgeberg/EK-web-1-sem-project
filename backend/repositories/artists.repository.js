@@ -1,8 +1,18 @@
 import { pool } from "../db.js";
 
 export async function getAll() {
-  const { rows } = await pool.query("SELECT * FROM artists ORDER BY id ASC ");
-  return rows;
+  const result = await pool.query(/*sql*/ `select artists.id,
+      artists.name,
+      artists.country,
+      artists.bio,
+      genres.id as genre_id,
+      genres.genre
+    from artists
+    left join artist_genre on artist_genre.artist_id = artists.id
+    left join genres on artist_genre.genre_id = genres.id
+    order by artists.id, genres.genre`);
+
+  return result.rows;
 }
 
 export async function getById(id) {

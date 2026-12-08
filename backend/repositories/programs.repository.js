@@ -19,17 +19,17 @@ export async function getByGuestId(guestId) {
   return result.rows;
 }
 
-export async function exists(programItem) {
+export async function exists(guest_id, concert_id) {
   const result = await pool.query(
     /*sql*/ `select * from program
     where guest_id = $1 and concert_id = $2`,
-    [programItem.guest_id, programItem.concert_id],
+    [guest_id, concert_id],
   );
 
   return result.rows.length > 0;
 }
 
-export async function hasOverlap(programItem) {
+export async function hasOverlap(guest_id, concert_id) {
   const result = await pool.query(
     /*sql*/ `select existing.id
     from program
@@ -38,28 +38,28 @@ export async function hasOverlap(programItem) {
     where program.guest_id = $1
       and existing.starts_at < new_concert.ends_at
       and existing.ends_at > new_concert.starts_at`,
-    [programItem.guest_id, programItem.concert_id],
+    [guest_id, concert_id],
   );
 
   return result.rows.length > 0;
 }
 
-export async function addToProgram(programItem) {
+export async function addToProgram(guest_id, concert_id) {
   const result = await pool.query(
     /*sql*/ `insert into program (guest_id, concert_id)
     values ($1, $2)
     returning *`,
-    [programItem.guest_id, programItem.concert_id],
+    [guest_id, concert_id],
   );
 
   return result.rows[0];
 }
 
-export async function removeFromProgram(programItem) {
+export async function removeFromProgram(guest_id, concert_id) {
   const result = await pool.query(
     /*sql*/ `delete from program
     where guest_id = $1 and concert_id = $2`,
-    [programItem.guest_id, programItem.concert_id],
+    [guest_id, concert_id],
   );
 
   return result.rowCount;

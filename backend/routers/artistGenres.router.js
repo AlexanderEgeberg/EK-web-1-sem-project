@@ -3,12 +3,12 @@ import * as artistGenreController from "../controllers/artistGenres.controller.j
 
 export const artistGenreRouter = Router();
 
-artistGenreRouter.get("/:artistId/genres", artistGenreController.getByArtistId);
-artistGenreRouter.post(
-  "/:artistId/genres",
+artistGenreRouter.get("/:artist_id/genres", artistGenreController.getByArtistId);
+artistGenreRouter.put(
+  "/:artist_id/genres/:genre_id",
   artistGenreController.addToArtistGenre,
 );
 artistGenreRouter.delete(
-  "/:artistId/genres/:genreId",
+  "/:artist_id/genres/:genre_id",
   artistGenreController.removeFromArtistGenre,
 );

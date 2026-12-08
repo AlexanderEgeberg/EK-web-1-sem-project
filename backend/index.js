@@ -12,14 +12,10 @@ import { wristbandsRouter } from "./routers/wristbands.router.js";
 import errorHandler from "./error/errorHandler.js";
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = 3000;
 
 app.use(cors());
 app.use(express.json());
-
-app.get("/", (req, res) => {
-  res.send("Hello World!");
-});
 
 app.use("/stages", stagesRouter);
 app.use("/artists", artistsRouter);
