@@ -25,32 +25,32 @@ export async function getByArtistId(artistId) {
   return result.rows;
 }
 
-export async function exists(artistGenre) {
+export async function exists(artist_id, genre_id) {
   const result = await pool.query(
     /*sql*/ `select * from artist_genre
     where artist_id = $1 and genre_id = $2`,
-    [artistGenre.artist_id, artistGenre.genre_id],
+    [artist_id, genre_id],
   );
 
   return result.rowCount > 0;
 }
 
-export async function addToArtistGenre(artistGenre) {
+export async function addToArtistGenre(artist_id, genre_id) {
   const result = await pool.query(
     /*sql*/ `insert into artist_genre (artist_id, genre_id)
     values ($1, $2)
     returning *`,
-    [artistGenre.artist_id, artistGenre.genre_id],
+    [artist_id, genre_id],
   );
 
   return result.rows[0];
 }
 
-export async function removeFromArtistGenre(artistGenre) {
+export async function removeFromArtistGenre(artist_id, genre_id) {
   const result = await pool.query(
     /*sql*/ `delete from artist_genre
     where artist_id = $1 and genre_id = $2`,
-    [artistGenre.artist_id, artistGenre.genre_id],
+    [artist_id, genre_id],
   );
 
   return result.rowCount;

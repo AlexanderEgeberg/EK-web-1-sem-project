@@ -4,14 +4,8 @@ info:
   seq: 2
 
 http:
-  method: POST
-  url: http://localhost:3000/artists/1/genres
-  body:
-    type: json
-    data: |-
-      {
-        "genre_id": 2
-      }
+  method: PUT
+  url: http://localhost:3000/artists/1/genres/2
   auth: inherit
 
 settings:

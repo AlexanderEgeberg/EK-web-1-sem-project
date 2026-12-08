@@ -4,14 +4,8 @@ info:
   seq: 4
 
 http:
-  method: POST
-  url: http://localhost:3000/guests/1/program
-  body:
-    type: json
-    data: |-
-      {
-        "concert_id": 2
-      }
+  method: PUT
+  url: http://localhost:3000/guests/1/program/2
   auth: inherit
 
 settings:
