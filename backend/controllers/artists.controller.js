@@ -1,5 +1,6 @@
 import * as artistsRepository from "../repositories/artists.repository.js";
 import * as artistGenreRepository from "../repositories/artistGenres.repository.js";
+import * as concertsRepository from "../repositories/concerts.repository.js";
 
 import HTTPError from "../error/HTTPError.js";
 import { CreateArtistDto, UpdatedArtistDto } from "../dto/artists.dto.js";
@@ -16,8 +17,9 @@ export async function getById(req, res) {
   }
 
   const genres = await artistGenreRepository.getByArtistId(artist.id);
+  const concerts = await concertsRepository.getByArtistId(artist.id);
 
-  res.status(200).json({ ...artist, genres: genres });
+  res.status(200).json({ ...artist, genres: genres, concerts: concerts });
 }
 
 export async function createArtist(req, res) {
