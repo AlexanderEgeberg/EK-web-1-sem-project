@@ -1,27 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { Breadcrumb, Card, Col, Flex, Form, Image, Row, Typography, message } from "antd";
+import { Alert, Breadcrumb, Card, Col, Flex, Image, Row, Spin, Typography, message } from "antd";
 import { CameraOutlined, LeftOutlined, PlusOutlined } from "@ant-design/icons";
 import ArtistForm from "../../components/ArtistForm";
 import ConcertCard from "../../components/ConcertCard";
-
-//destrukturering af Ant Design
-const { Title, Text } = Typography;
 
 //localhost
 const API_URL = "http://localhost:3000";
 
 //artistens default billede
-const ARTIST_IMAGE_URL = "https://i.guim.co.uk/img/media/fda4045a0f77505c53d8780c4d7b7e8ea4c93bff/0_63_5976_3586/master/5976.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=20edc0801102d47e8e4a30774d29f313";
+const artistImageUrl = "https://i.guim.co.uk/img/media/fda4045a0f77505c53d8780c4d7b7e8ea4c93bff/0_63_5976_3586/master/5976.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=20edc0801102d47e8e4a30774d29f313";
+
+//destrukturering af Ant Design
+const { Title, Text } = Typography;
 
 function ArtistPage() {
   //id fra url. Intet id = opret
   const { id } = useParams();
   const isNew = !id;
   const navigate = useNavigate();
-  const [form] = Form.useForm();
 
-  // ant designs måde at vise fejl- eller succesbeskeder på (popover)
+  //ant designs måde at vise fejl- eller succesbeskeder på
   const [messageApi, contextHolder] = message.useMessage();
 
   //data fra databasen
@@ -35,6 +34,15 @@ function ArtistPage() {
 
   //om der er ændret noget i formularen
   const [changed, setChanged] = useState(false);
+
+  //værdierne i formularen
+  const [values, setValues] = useState({ name: "", country: "", bio: "", genreIds: [], imageUrl: "" });
+
+  //opdaterer ét felt i formularen
+  function handleChange(field, value) {
+    setValues({ ...values, [field]: value });
+    setChanged(true);
+  }
 
   //billedet opdateres når man forlader feltet
   const [imageUrl, setImageUrl] = useState("");
@@ -77,14 +85,14 @@ function ArtistPage() {
 
   //udfylder formularen med artistens data
   function fillForm(artistData) {
-    form.setFieldsValue({
+    setValues({
       name: artistData.name,
       country: artistData.country,
       bio: artistData.bio,
       genreIds: artistData.genres.map((genre) => genre.id),
-      imageUrl: ARTIST_IMAGE_URL,
+      imageUrl: artistImageUrl,
     });
-    setImageUrl(ARTIST_IMAGE_URL);
+    setImageUrl(artistImageUrl);
     setChanged(false);
   }
 
@@ -98,11 +106,11 @@ function ArtistPage() {
   }
 
   //gemmer artist
-  async function handleSave(values) {
+  async function handleSave() {
     const body = JSON.stringify({
       name: values.name,
-      country: values.country || null,
-      bio: values.bio || null,
+      country: values.country,
+      bio: values.bio,
     });
     const options = {
       method: isNew ? "POST" : "PUT",
@@ -117,7 +125,7 @@ function ArtistPage() {
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
       const saved = await res.json();
       const oldGenres = artist ? artist.genres.map((genre) => genre.id) : [];
-      const newGenres = values.genreIds ?? [];
+      const newGenres = values.genreIds;
       await saveGenres(saved.id, oldGenres, newGenres);
 
       messageApi.success("Artist saved");
@@ -158,8 +166,8 @@ function ArtistPage() {
   }
 
   //Loading/Error som vises mens data hentes eller hvis det fejler
-  if (loading) return <h3>Loading artist…</h3>;
-  if (error) return <h3>Could not load artist: {error}</h3>;
+  if (loading) return <Spin size="large" />;
+  if (error) return <Alert type="error" title="Could not load artist" description={error} />;
 
   return (
     <Flex vertical gap={40} style={{ padding: "35px 84px" }}>
@@ -194,7 +202,7 @@ function ArtistPage() {
           )}
         </Col>
         <Col span={12}>
-          <ArtistForm form={form} genres={genres} isNew={isNew} imageBroken={imageBroken} saving={saving} changed={changed} onChange={() => setChanged(true)} onSave={handleSave} onCancel={handleCancel} onDelete={handleDeleteArtist} onImageUrlBlur={setImageUrl} />
+          <ArtistForm values={values} genres={genres} isNew={isNew} imageBroken={imageBroken} saving={saving} changed={changed} onChange={handleChange} onSave={handleSave} onCancel={handleCancel} onDelete={handleDeleteArtist} onImageUrlBlur={setImageUrl} />
         </Col>
       </Row>
 
