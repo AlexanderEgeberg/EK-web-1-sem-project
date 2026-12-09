@@ -56,6 +56,7 @@ export async function hasConcerts(id) {
 }
 
 export async function deleteArtist(id) {
+  await pool.query("DELETE FROM artist_genre WHERE artist_id = $1", [id]);
   const result = await pool.query("DELETE FROM artists WHERE id = $1", [id]);
 
   return result.rowCount;

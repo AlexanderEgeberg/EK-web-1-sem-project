@@ -193,8 +193,7 @@ ALTER TABLE public.program OWNER TO postgres;
 
 CREATE TABLE public.stages (
     id integer NOT NULL,
-    name character varying(60) NOT NULL,
-    capacity integer NOT NULL
+    name character varying(60) NOT NULL
 );
 
 
@@ -1764,14 +1763,14 @@ INSERT INTO public.program VALUES (200, 131);
 -- Data for Name: stages; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (1, 'Orange', 200);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (2, 'Arena', 150);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (3, 'Avalon', 120);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (4, 'Apollo', 100);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (5, 'Pavilion', 80);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (6, 'Gloria', 50);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (7, 'Eos', 60);
-INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (8, 'Rising', 70);
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (1, 'Orange');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (2, 'Arena');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (3, 'Avalon');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (4, 'Apollo');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (5, 'Pavilion');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (6, 'Gloria');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (7, 'Eos');
+INSERT INTO public.stages OVERRIDING SYSTEM VALUE VALUES (8, 'Rising');
 
 
 --
@@ -1933,14 +1932,6 @@ ALTER TABLE ONLY public.stages
 
 ALTER TABLE ONLY public.stages
     ADD CONSTRAINT stages_pkey PRIMARY KEY (id);
-
-
---
--- Name: stages stages_capacity_check; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.stages
-    ADD CONSTRAINT stages_capacity_check CHECK (capacity > 0 AND capacity <= 200);
 
 
 --

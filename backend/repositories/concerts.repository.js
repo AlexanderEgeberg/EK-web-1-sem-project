@@ -35,6 +35,24 @@ export async function getById(id) {
   return result.rows[0];
 }
 
+export async function getByArtistId(artistId) {
+  const result = await pool.query(
+    /*sql*/ `select concerts.id,
+      concerts.artist_id,
+      concerts.stage_id,
+      concerts.starts_at,
+      concerts.ends_at,
+      stages.name as stage
+    from concerts
+    join stages on concerts.stage_id = stages.id
+    where concerts.artist_id = $1
+    order by concerts.starts_at`,
+    [artistId],
+  );
+
+  return result.rows;
+}
+
 export async function createConcert(concert) {
   const result = await pool.query(
     /*sql*/
