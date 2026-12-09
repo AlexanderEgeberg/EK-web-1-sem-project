@@ -50,8 +50,8 @@ SET default_table_access_method = heap;
 CREATE TABLE public.artists (
     id integer NOT NULL,
     name character varying(100) NOT NULL,
-    country character varying(60),
-    bio text
+    country character varying(60) NOT NULL,
+    bio text NOT NULL
 );
 
 
