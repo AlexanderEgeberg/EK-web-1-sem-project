@@ -1,36 +1,233 @@
-import { useState } from "react";
-import { useParams } from "react-router";
-import { Button } from "antd";
-import { EditOutlined } from "@ant-design/icons";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { Breadcrumb, Card, Col, Flex, Form, Image, Row, Typography, message } from "antd";
+import { CameraOutlined, LeftOutlined, PlusOutlined } from "@ant-design/icons";
+import ArtistForm from "../../components/ArtistForm";
+import ConcertCard from "../../components/ConcertCard";
+
+//destrukturering af Ant Design
+const { Title, Text } = Typography;
+
+//localhost
+const API_URL = "http://localhost:3000";
+
+//artistens default billede
+const ARTIST_IMAGE_URL = "https://i.guim.co.uk/img/media/fda4045a0f77505c53d8780c4d7b7e8ea4c93bff/0_63_5976_3586/master/5976.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=20edc0801102d47e8e4a30774d29f313";
 
 function ArtistPage() {
+  //id fra url. Intet id = opret
   const { id } = useParams();
-  const [isEditing, setIsEditing] = useState(false);
+  const isNew = !id;
+  const navigate = useNavigate();
+  const [form] = Form.useForm();
 
-  if (!id) {
-    return <h1>Create artist</h1>;
+  // ant designs måde at vise fejl- eller succesbeskeder på (popover)
+  const [messageApi, contextHolder] = message.useMessage();
+
+  //data fra databasen
+  const [artist, setArtist] = useState(null);
+  const [genres, setGenres] = useState([]);
+
+  //status for hentning og gem
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  //om der er ændret noget i formularen
+  const [changed, setChanged] = useState(false);
+
+  //billedet opdateres når man forlader feltet
+  const [imageUrl, setImageUrl] = useState("");
+
+  //url der ikke kunne indlæses
+  const [brokenImageUrl, setBrokenImageUrl] = useState(null);
+  const imageBroken = Boolean(imageUrl) && imageUrl === brokenImageUrl;
+
+  //henter data når siden åbnes
+  useEffect(() => {
+    async function loadData() {
+      try {
+        //Create (/new) skal kun bruge genrer, Update (/edit) skal også bruge artisten med genrer og koncerter
+        const requests = [fetch(`${API_URL}/genres`)];
+        if (!isNew) {
+          requests.push(fetch(`${API_URL}/artists/${id}`));
+        }
+
+        //Promise.all venter på at alle fetch-kald er færdige,
+        //fremfor at await hvert kald for sig
+        const [responseGenres, responseArtist] = await Promise.all(requests);
+
+        if (!responseGenres.ok) throw new Error(`Request failed (${responseGenres.status})`);
+        setGenres(await responseGenres.json());
+        if (isNew) return;
+
+        if (!responseArtist.ok) throw new Error(`Request failed (${responseArtist.status})`);
+        const artistData = await responseArtist.json();
+        setArtist(artistData);
+        fillForm(artistData);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, [id]);
+
+  //udfylder formularen med artistens data
+  function fillForm(artistData) {
+    form.setFieldsValue({
+      name: artistData.name,
+      country: artistData.country,
+      bio: artistData.bio,
+      genreIds: artistData.genres.map((genre) => genre.id),
+      imageUrl: ARTIST_IMAGE_URL,
+    });
+    setImageUrl(ARTIST_IMAGE_URL);
+    setChanged(false);
   }
 
-  if (isEditing) {
-    return (
-      <>
-        <h1>Edit artist {id}</h1>
-        <Button onClick={() => setIsEditing(false)}>Cancel</Button>
-      </>
-    );
+  //tilføjer nye genrer og fjerner fravalgte
+  async function saveGenres(artistId, oldGenres, newGenres) {
+    const added = newGenres.filter((genreId) => !oldGenres.includes(genreId));
+    const removed = oldGenres.filter((genreId) => !newGenres.includes(genreId));
+
+    const responses = await Promise.all([...added.map((genreId) => fetch(`${API_URL}/artists/${artistId}/genres/${genreId}`, { method: "PUT" })), ...removed.map((genreId) => fetch(`${API_URL}/artists/${artistId}/genres/${genreId}`, { method: "DELETE" }))]);
+    if (responses.some((res) => !res.ok)) throw new Error("Could not save genres");
   }
+
+  //gemmer artist
+  async function handleSave(values) {
+    const body = JSON.stringify({
+      name: values.name,
+      country: values.country || null,
+      bio: values.bio || null,
+    });
+    const options = {
+      method: isNew ? "POST" : "PUT",
+      headers: { "Content-Type": "application/json" },
+      body,
+    };
+
+    //"Save changes" gemmer artist og genrer, viser besked bagefter. Gem-knappen viser loading imens
+    setSaving(true);
+    try {
+      const res = await fetch(isNew ? `${API_URL}/artists` : `${API_URL}/artists/${id}`, options);
+      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      const saved = await res.json();
+      const oldGenres = artist ? artist.genres.map((genre) => genre.id) : [];
+      const newGenres = values.genreIds ?? [];
+      await saveGenres(saved.id, oldGenres, newGenres);
+
+      messageApi.success("Artist saved");
+      setChanged(false);
+
+      if (isNew) {
+        //efter opret vises rediger-siden
+        navigate(`/admin/artists/${saved.id}`);
+      } else {
+        //gemmer de nye værdier til cancel og brødkrumme
+        setArtist({ ...artist, ...saved, genres: genres.filter((genre) => newGenres.includes(genre.id)) });
+      }
+    } catch (err) {
+      messageApi.error(`Could not save artist: ${err.message}`);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  //"Cancel" fortryder ændringer
+  function handleCancel() {
+    if (isNew) {
+      navigate("/admin/artists");
+    } else {
+      fillForm(artist);
+    }
+  }
+
+  //"Delete" sletter artisten
+  async function handleDeleteArtist() {
+    try {
+      const res = await fetch(`${API_URL}/artists/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      navigate("/admin/artists");
+    } catch (err) {
+      messageApi.error(`Could not delete artist: ${err.message}`);
+    }
+  }
+
+  //Loading/Error som vises mens data hentes eller hvis det fejler
+  if (loading) return <h3>Loading artist…</h3>;
+  if (error) return <h3>Could not load artist: {error}</h3>;
 
   return (
-    <>
-      <h1>Artist {id}</h1>
-      <Button
-        type="primary"
-        icon={<EditOutlined />}
-        onClick={() => setIsEditing(true)}
-      >
-        Edit
-      </Button>
-    </>
+    <Flex vertical gap={40} style={{ padding: "35px 84px" }}>
+      {contextHolder}
+
+      <Breadcrumb
+        items={[
+          {
+            title: (
+              <Link to="/admin/artists">
+                <LeftOutlined /> Back to Artists
+              </Link>
+            ),
+          },
+          { title: isNew ? "Create New Artist" : artist?.name },
+        ]}
+      />
+
+      {/*billede og formular*/}
+      <Row gutter={32}>
+        <Col span={12}>
+          {imageUrl && !imageBroken ? (
+            <Image src={imageUrl} alt={artist?.name} width="100%" height={530} preview={false} style={{ objectFit: "cover", borderRadius: 24 }} onError={() => setBrokenImageUrl(imageUrl)} />
+          ) : (
+            //placeholder når der ikke er et billede
+            <Flex vertical align="center" justify="center" gap={16} style={{ height: 530, borderRadius: 20, background: "#d9d9d9", border: "3px dashed rgba(0, 0, 0, 0.25)" }}>
+              <CameraOutlined style={{ fontSize: 70, color: "rgba(0, 0, 0, 0.45)" }} />
+              <Text strong style={{ fontSize: 20 }}>
+                Add the image as an URL
+              </Text>
+            </Flex>
+          )}
+        </Col>
+        <Col span={12}>
+          <ArtistForm form={form} genres={genres} isNew={isNew} imageBroken={imageBroken} saving={saving} changed={changed} onChange={() => setChanged(true)} onSave={handleSave} onCancel={handleCancel} onDelete={handleDeleteArtist} onImageUrlBlur={setImageUrl} />
+        </Col>
+      </Row>
+
+      {/*koncerter. Kun ved "edit"*/}
+      {!isNew && (
+        <Flex vertical gap={15}>
+          <Title level={3} style={{ margin: 0 }}>
+            Concerts
+          </Title>
+          <Row gutter={[25, 25]}>
+            {/*kort til at tilføje en concert*/}
+            <Col span={6}>
+              <Link to={`/admin/artists/${id}/concerts/new`}>
+                <Card hoverable style={{ height: "100%", borderRadius: 20, background: "#d9d9d9" }} styles={{ body: { height: "100%" } }}>
+                  <Flex vertical align="center" justify="center" gap={16} style={{ height: "100%" }}>
+                    <PlusOutlined style={{ fontSize: 43 }} />
+                    <Text strong style={{ fontSize: 20 }}>
+                      Add concert
+                    </Text>
+                  </Flex>
+                </Card>
+              </Link>
+            </Col>
+            {/*et kort pr. concert*/}
+            {artist.concerts.map((concert) => (
+              <Col span={6} key={concert.id}>
+                <ConcertCard concert={concert} />
+              </Col>
+            ))}
+          </Row>
+        </Flex>
+      )}
+    </Flex>
   );
 }
 
