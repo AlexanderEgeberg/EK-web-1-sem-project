@@ -207,7 +207,7 @@ function ArtistPage() {
       </Row>
 
       {/*koncerter. Kun ved "edit"*/}
-      {!isNew && (
+      {!isNew && artist && (
         <Flex vertical gap={15}>
           <Title level={3} style={{ margin: 0 }}>
             Concerts
