@@ -1,5 +1,19 @@
+import { Button, Result } from "antd";
+import { Link } from "react-router";
+
 function NotFoundPage() {
-  return <h1>Not found</h1>;
+  return (
+    <Result
+      status="404"
+      title="404"
+      subTitle="Sorry, the page you are looking for does not exist."
+      extra={
+        <Link to="/concerts">
+          <Button type="primary">Back to concerts</Button>
+        </Link>
+      }
+    />
+  );
 }
 
 export default NotFoundPage;
