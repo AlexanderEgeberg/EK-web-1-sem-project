@@ -1,5 +1,6 @@
 import * as guestsRepository from "../repositories/guests.repository.js";
 import * as programRepository from "../repositories/programs.repository.js";
+import * as artistGenreRepository from "../repositories/artistGenres.repository.js";
 import * as programService from "../services/program.service.js";
 import HTTPError from "../error/HTTPError.js";
 
@@ -11,7 +12,14 @@ export async function getByGuestId(req, res) {
     throw new HTTPError(404, "Could not find guest with id: " + guest_id);
 
   const program = await programRepository.getByGuestId(guest.id);
-  res.status(200).json(program);
+
+  const programWithGenres = [];
+  for (const concert of program) {
+    const genres = await artistGenreRepository.getByArtistId(concert.artist_id);
+    programWithGenres.push({ ...concert, genres: genres });
+  }
+
+  res.status(200).json(programWithGenres);
 }
 
 export async function addToProgram(req, res) {
