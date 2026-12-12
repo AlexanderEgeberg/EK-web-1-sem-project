@@ -1,4 +1,4 @@
-import { Layout } from "antd";
+import { Grid, Layout } from "antd";
 import { Outlet } from "react-router";
 import Header from "./Header";
 
@@ -8,11 +8,15 @@ const guestLinks = [
 ];
 
 function MainLayout() {
+  // Mindre luft i siderne på mobil (under "md" = 768px)
+  const screens = Grid.useBreakpoint();
+  const padding = screens.md ? "24px 48px" : "16px";
+
   return (
     <Layout style={{ minHeight: "100vh" }}>
       <Header links={guestLinks} />
 
-      <Layout.Content style={{ padding: "24px 48px" }}>
+      <Layout.Content style={{ padding }}>
         <Outlet />
       </Layout.Content>
 
