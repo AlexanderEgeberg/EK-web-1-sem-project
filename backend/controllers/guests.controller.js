@@ -25,6 +25,8 @@ export async function getById(req, res) {
 export async function createGuest(req, res) {
   const newguest = CreateGuestDto.parse(req.body);
 
+  if (await guestsRepository.getByEmail(newguest.email)) throw new HTTPError(409, "A guest with this email already exists");
+
   const guest = await guestsRepository.createGuest(newguest);
 
   res.status(201).json(guest);
