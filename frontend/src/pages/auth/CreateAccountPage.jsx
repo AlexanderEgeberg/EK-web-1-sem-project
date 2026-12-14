@@ -27,15 +27,15 @@ function CreateAccountPage() {
     return errors;
   }
 
-  async function handleLogin(event) {
+  async function handleCreate(event) {
     event.preventDefault();
 
-    // 1. Frontend-validering → field-level errors
+    // 1. Tjek felterne i frontenden
     const errors = validate();
     setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    if (errors.firstName || errors.lastName || errors.email) return;
 
-    // 2. Send til backend
+    // 2. Kald backenden og vent på svar
     setLoading(true);
     setServerError(null);
     try {
@@ -64,7 +64,7 @@ function CreateAccountPage() {
             <h1>FestiPlan</h1>
             <h2>Create Account</h2>
 
-            <form onSubmit={handleLogin}>
+            <form onSubmit={handleCreate}>
               <Flex vertical gap="middle">
                 <label htmlFor="firstName">
                   First Name

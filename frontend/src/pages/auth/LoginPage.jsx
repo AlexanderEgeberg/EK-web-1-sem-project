@@ -24,18 +24,21 @@ function LoginPage() {
   async function handleLogin(event) {
     event.preventDefault();
 
-    // 1. Frontend-validering → field-level errors
+    // 1. Tjek felterne i frontenden
     const errors = validate();
     setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    if (errors.email) return;
 
-    // 2. Send til backend
+    // 2. Kald backenden og vent på svar
+    setLoading(true);
     setServerError(null);
     try {
       await login(email.trim());
       navigate("/concerts");
     } catch (error) {
       setServerError(error.message);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -67,7 +70,7 @@ function LoginPage() {
               </Flex>
             </form>
 
-            <p style={{ gap: "12px", marginBottom: "10px" }}>
+            <p style={{ marginBottom: "10px" }}>
               New user? <Link to="/create-account">Sign up here!</Link>
             </p>
             <Link to="/admin">Go to admin</Link>
