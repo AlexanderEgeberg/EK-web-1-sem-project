@@ -5,8 +5,14 @@ import * as concertsRepository from "../repositories/concerts.repository.js";
 import HTTPError from "../error/HTTPError.js";
 import { CreateArtistDto, UpdatedArtistDto } from "../dto/artists.dto.js";
 
+//udkommenteret for at benytte search via backenden
+// export async function getAll(req, res) {
+//   const allArtists = await artistsRepository.getAll();
+//   res.json(allArtists);
+// }
 export async function getAll(req, res) {
-  const allArtists = await artistsRepository.getAll();
+  const { search, limit, offset } = req.query;
+  const allArtists = await artistsRepository.getAll(search, limit, offset);
   res.json(allArtists);
 }
 
@@ -35,22 +41,16 @@ export async function updateArtist(req, res) {
   const updatedArtist = UpdatedArtistDto.parse(input);
 
   const artist = await artistsRepository.updateArtist(updatedArtist);
-  if (!artist)
-    throw new HTTPError(404, "Could not find artist with id: " + req.params.id);
+  if (!artist) throw new HTTPError(404, "Could not find artist with id: " + req.params.id);
 
   res.status(200).json(artist);
 }
 
 export async function deleteArtist(req, res) {
-  if (await artistsRepository.hasConcerts(req.params.id))
-    throw new HTTPError(
-      409,
-      "Artist has concerts and cannot be deleted: " + req.params.id,
-    );
+  if (await artistsRepository.hasConcerts(req.params.id)) throw new HTTPError(409, "Artist has concerts and cannot be deleted: " + req.params.id);
 
   const deleted = await artistsRepository.deleteArtist(req.params.id);
-  if (deleted === 0)
-    throw new HTTPError(404, "Could not find artist with id: " + req.params.id);
+  if (deleted === 0) throw new HTTPError(404, "Could not find artist with id: " + req.params.id);
 
   res.sendStatus(204);
 }
