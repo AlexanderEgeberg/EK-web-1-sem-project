@@ -27,5 +27,25 @@ async function createUser(guest) {
   localStorage.setItem("userId", data.id);
   return data;
 }
+//udkommenteret for at benytte search via backenden
+// async function getArtists(search = "") {
+//   const response = await fetch(`${API_URL}/artists?search=${search}`);
 
-export { login, createUser };
+//   if (!response.ok) {
+//     throw new Error("Problem fetching artists");
+//   }
+
+//   return response.json();
+// }
+
+async function getArtists(search = "", limit = 11, offset = 0) {
+  const response = await fetch(`${API_URL}/artists?search=${search}&limit=${limit}&offset=${offset}`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching artists");
+  }
+
+  return response.json();
+}
+
+export { login, createUser, getArtists };
