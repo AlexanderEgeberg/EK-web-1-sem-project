@@ -1,24 +1,17 @@
 import { pool } from "../db.js";
 
-export async function getAll() {
-  const result = await pool.query(/*sql*/ `select artists.id,
-      artists.name,
-      artists.country,
-      artists.bio,
-      genres.id as genre_id,
-      genres.genre
-    from artists
-    left join artist_genre on artist_genre.artist_id = artists.id
-    left join genres on artist_genre.genre_id = genres.id
-    order by artists.id, genres.genre`);
-
+//udkommenteret for at benytte search via backenden
+// export async function getAll() {
+//   const result = await pool.query(/*sql*/ "SELECT * FROM artists order by artists.id");
+//   return result.rows;
+// }
+export async function getAll(search = "", limit = 11, offset = 0) {
+  const result = await pool.query(/*sql*/ `SELECT * FROM artists WHERE name ILIKE $1 ORDER BY id LIMIT $2 OFFSET $3`, [`%${search}%`, limit, offset]);
   return result.rows;
 }
 
 export async function getById(id) {
-  const { rows } = await pool.query("SELECT * FROM artists WHERE id = $1", [
-    id,
-  ]);
+  const { rows } = await pool.query("SELECT * FROM artists WHERE id = $1", [id]);
   return rows[0];
 }
 
@@ -48,10 +41,7 @@ export async function updateArtist(artist) {
 }
 
 export async function hasConcerts(id) {
-  const { rows } = await pool.query(
-    "SELECT 1 FROM concerts WHERE artist_id = $1 LIMIT 1",
-    [id],
-  );
+  const { rows } = await pool.query("SELECT 1 FROM concerts WHERE artist_id = $1 LIMIT 1", [id]);
   return rows.length > 0;
 }
 

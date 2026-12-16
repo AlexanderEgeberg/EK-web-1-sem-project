@@ -1,0 +1,19 @@
+info:
+  name: get guest by email
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:3000/guests?email=august.hansen42@hotmail.com
+  params:
+    - name: email
+      value: august.hansen42@hotmail.com
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
