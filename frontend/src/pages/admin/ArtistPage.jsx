@@ -4,9 +4,7 @@ import { Alert, Breadcrumb, Card, Col, Flex, Image, Row, Spin, Typography, messa
 import { CameraOutlined, LeftOutlined, PlusOutlined } from "@ant-design/icons";
 import ArtistForm from "../../components/ArtistForm";
 import ConcertCard from "../../components/ConcertCard";
-
-//localhost
-const API_URL = "http://localhost:3000";
+import { getArtist, createArtist, updateArtist, deleteArtist, addGenreToArtist, removeGenreFromArtist, getGenres, deleteConcert } from "../apiFacade.js";
 
 //artistens default billede
 const artistImageUrl = "https://i.guim.co.uk/img/media/fda4045a0f77505c53d8780c4d7b7e8ea4c93bff/0_63_5976_3586/master/5976.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=20edc0801102d47e8e4a30774d29f313";
@@ -56,21 +54,18 @@ function ArtistPage() {
     async function loadData() {
       try {
         //Create (/new) skal kun bruge genrer, Update (/edit) skal også bruge artisten med genrer og koncerter
-        const requests = [fetch(`${API_URL}/genres`)];
+        const requests = [getGenres()];
         if (!isNew) {
-          requests.push(fetch(`${API_URL}/artists/${id}`));
+          requests.push(getArtist(id));
         }
 
-        //Promise.all venter på at alle fetch-kald er færdige,
+        //Promise.all venter på at alle kald er færdige,
         //fremfor at await hvert kald for sig
-        const [responseGenres, responseArtist] = await Promise.all(requests);
+        const [genresData, artistData] = await Promise.all(requests);
 
-        if (!responseGenres.ok) throw new Error(`Request failed (${responseGenres.status})`);
-        setGenres(await responseGenres.json());
+        setGenres(genresData);
         if (isNew) return;
 
-        if (!responseArtist.ok) throw new Error(`Request failed (${responseArtist.status})`);
-        const artistData = await responseArtist.json();
         setArtist(artistData);
         fillForm(artistData);
       } catch (err) {
@@ -101,29 +96,21 @@ function ArtistPage() {
     const added = newGenres.filter((genreId) => !oldGenres.includes(genreId));
     const removed = oldGenres.filter((genreId) => !newGenres.includes(genreId));
 
-    const responses = await Promise.all([...added.map((genreId) => fetch(`${API_URL}/artists/${artistId}/genres/${genreId}`, { method: "PUT" })), ...removed.map((genreId) => fetch(`${API_URL}/artists/${artistId}/genres/${genreId}`, { method: "DELETE" }))]);
-    if (responses.some((res) => !res.ok)) throw new Error("Could not save genres");
+    await Promise.all([...added.map((genreId) => addGenreToArtist(artistId, genreId)), ...removed.map((genreId) => removeGenreFromArtist(artistId, genreId))]);
   }
 
   //gemmer artist
   async function handleSave() {
-    const body = JSON.stringify({
+    const artistValues = {
       name: values.name,
       country: values.country,
       bio: values.bio,
-    });
-    const options = {
-      method: isNew ? "POST" : "PUT",
-      headers: { "Content-Type": "application/json" },
-      body,
     };
 
     //"Save changes" gemmer artist og genrer, viser besked bagefter. Gem-knappen viser loading imens
     setSaving(true);
     try {
-      const res = await fetch(isNew ? `${API_URL}/artists` : `${API_URL}/artists/${id}`, options);
-      if (!res.ok) throw new Error(`Request failed (${res.status})`);
-      const saved = await res.json();
+      const saved = isNew ? await createArtist(artistValues) : await updateArtist(id, artistValues);
       const oldGenres = artist ? artist.genres.map((genre) => genre.id) : [];
       const newGenres = values.genreIds;
       await saveGenres(saved.id, oldGenres, newGenres);
@@ -157,11 +144,21 @@ function ArtistPage() {
   //"Delete" sletter artisten
   async function handleDeleteArtist() {
     try {
-      const res = await fetch(`${API_URL}/artists/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      await deleteArtist(id);
       navigate("/admin/artists");
     } catch (err) {
       messageApi.error(`Could not delete artist: ${err.message}`);
+    }
+  }
+
+  //"Delete Concert" på kortet sletter koncerten og fjerner den fra listen
+  async function handleDeleteConcert(concertId) {
+    try {
+      await deleteConcert(concertId);
+      setArtist({ ...artist, concerts: artist.concerts.filter((concert) => concert.id !== concertId) });
+      messageApi.success("Concert deleted");
+    } catch (err) {
+      messageApi.error(`Could not delete concert: ${err.message}`);
     }
   }
 
@@ -214,7 +211,7 @@ function ArtistPage() {
           </Title>
           <Row gutter={[25, 25]}>
             {/*kort til at tilføje en concert*/}
-            <Col span={6}>
+            <Col span={7}>
               <Link to={`/admin/artists/${id}/concerts/new`}>
                 <Card hoverable style={{ height: "100%", borderRadius: 20, background: "#d9d9d9" }} styles={{ body: { height: "100%" } }}>
                   <Flex vertical align="center" justify="center" gap={16} style={{ height: "100%" }}>
@@ -228,8 +225,8 @@ function ArtistPage() {
             </Col>
             {/*et kort pr. concert*/}
             {artist.concerts.map((concert) => (
-              <Col span={6} key={concert.id}>
-                <ConcertCard concert={concert} />
+              <Col span={7} key={concert.id}>
+                <ConcertCard concert={concert} onEdit={() => navigate(`/admin/artists/${id}/concerts/${concert.id}`)} onDelete={() => handleDeleteConcert(concert.id)} />
               </Col>
             ))}
           </Row>

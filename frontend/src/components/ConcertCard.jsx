@@ -1,4 +1,4 @@
-import { Button, Card, Flex, Space, Typography } from "antd";
+import { Button, Card, Flex, Popconfirm, Space, Typography } from "antd";
 
 const { Text } = Typography;
 
@@ -16,7 +16,7 @@ function formatTime(dateString) {
 }
 
 //viser én koncert fra artistens liste
-function ConcertCard({ concert }) {
+function ConcertCard({ concert, onEdit, onDelete }) {
   return (
     <Card style={{ borderRadius: 20 }}>
       <Flex vertical gap={16}>
@@ -33,14 +33,16 @@ function ConcertCard({ concert }) {
           </Space>
         </Flex>
 
-        {/* ToDoooo: rediger og slet koncert er ikke lavet endnu fordi logikken på siderne ikke lavet endnu*/}
+        {/*edit åbner koncertsiden, delete sletter direkte fra kortet*/}
         <Flex gap={15}>
-          <Button type="primary" size="large" block>
+          <Button type="primary" size="large" block onClick={onEdit}>
             Edit Concert
           </Button>
-          <Button danger size="large" block>
-            Delete Concert
-          </Button>
+          <Popconfirm title="Delete concert" description="Are you sure you want to delete this concert?" okText="Delete" okButtonProps={{ danger: true }} onConfirm={onDelete}>
+            <Button danger size="large" block>
+              Delete Concert
+            </Button>
+          </Popconfirm>
         </Flex>
       </Flex>
     </Card>
