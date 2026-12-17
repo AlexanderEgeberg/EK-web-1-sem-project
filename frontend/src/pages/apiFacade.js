@@ -48,4 +48,137 @@ async function getArtists(search = "", limit = 11, offset = 0) {
   return response.json();
 }
 
-export { login, createUser, getArtists };
+//henter én artist med genrer og koncerter
+async function getArtist(id) {
+  const response = await fetch(`${API_URL}/artists/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching artist");
+  }
+
+  return response.json();
+}
+
+//opretter en artist (name, country, bio)
+async function createArtist(artist) {
+  const response = await fetch(`${API_URL}/artists`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(artist),
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not create artist");
+  }
+
+  return response.json();
+}
+
+//opdaterer en artist (name, country, bio)
+async function updateArtist(id, artist) {
+  const response = await fetch(`${API_URL}/artists/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(artist),
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not update artist");
+  }
+
+  return response.json();
+}
+
+async function deleteArtist(id) {
+  const response = await fetch(`${API_URL}/artists/${id}`, { method: "DELETE" });
+
+  if (!response.ok) {
+    throw new Error("Could not delete artist");
+  }
+}
+
+async function addGenreToArtist(artistId, genreId) {
+  const response = await fetch(`${API_URL}/artists/${artistId}/genres/${genreId}`, { method: "PUT" });
+
+  if (!response.ok) {
+    throw new Error("Could not add genre");
+  }
+}
+
+async function removeGenreFromArtist(artistId, genreId) {
+  const response = await fetch(`${API_URL}/artists/${artistId}/genres/${genreId}`, { method: "DELETE" });
+
+  if (!response.ok) {
+    throw new Error("Could not remove genre");
+  }
+}
+
+async function getGenres() {
+  const response = await fetch(`${API_URL}/genres`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching genres");
+  }
+
+  return response.json();
+}
+
+async function getStages() {
+  const response = await fetch(`${API_URL}/stages`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching stages");
+  }
+
+  return response.json();
+}
+
+async function getConcert(id) {
+  const response = await fetch(`${API_URL}/concerts/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching concert");
+  }
+
+  return response.json();
+}
+
+//opretter en koncert (artist_id, stage_id, starts_at, ends_at)
+async function createConcert(concert) {
+  const response = await fetch(`${API_URL}/concerts`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(concert),
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not create concert");
+  }
+
+  return response.json();
+}
+
+//opdaterer en koncert (artist_id, stage_id, starts_at, ends_at)
+async function updateConcert(id, concert) {
+  const response = await fetch(`${API_URL}/concerts/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(concert),
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not update concert");
+  }
+
+  return response.json();
+}
+
+async function deleteConcert(id) {
+  const response = await fetch(`${API_URL}/concerts/${id}`, { method: "DELETE" });
+
+  if (!response.ok) {
+    throw new Error("Could not delete concert");
+  }
+}
+
+export { login, createUser, getArtists, getArtist, createArtist, updateArtist, deleteArtist, addGenreToArtist, removeGenreFromArtist, getGenres, getStages, getConcert, createConcert, updateConcert, deleteConcert };

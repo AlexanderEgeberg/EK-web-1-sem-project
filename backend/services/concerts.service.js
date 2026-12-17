@@ -10,7 +10,7 @@ async function checkConcert(concert) {
   const stage = await stagesRepository.getById(concert.stage_id);
   if (!stage) throw new HTTPError(404, "Could not find stage with id: " + concert.stage_id);
 
-  if (new Date(concert.ends_at) <= new Date(concert.starts_at)) throw new HTTPError(400, "Concert must end after it starts");
+  if (concert.ends_at && new Date(concert.ends_at) <= new Date(concert.starts_at)) throw new HTTPError(400, "Concert must end after it starts");
 
   const artistOverlaps = await concertsRepository.artistHasOverlap(concert);
   if (artistOverlaps) throw new HTTPError(409, "Artist already has a concert at this time");
