@@ -3,6 +3,7 @@ import { pool } from "../db.js";
 export async function getByGuestId(guestId) {
   const result = await pool.query(
     /*sql*/ `select concerts.id,
+      concerts.artist_id,
       concerts.starts_at,
       concerts.ends_at,
       artists.name as artist,
