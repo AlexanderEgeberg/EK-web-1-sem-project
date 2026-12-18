@@ -1,4 +1,4 @@
-import { Input, Alert, Button, Row, Col, Flex, Form } from "antd";
+import { Form, Input, Alert, Button, Row, Col, Flex } from "antd";
 import img from "./../../assets/pexels-photo-by-lisa-fotios.png";
 import { useNavigate, Link } from "react-router";
 import { useState } from "react";
@@ -50,14 +50,14 @@ function LoginPage() {
           <Flex vertical gap="middle" style={{ marginInline: "100px" }}>
             <h1>FestiPlan</h1>
             <h2>Login</h2>
-            <Alert title="Login is not secure" type="info" />
+            <Alert title="Login is not secure" type="info" style={{ marginBottom: "20px" }} />
 
             <Form layout="vertical" onFinish={handleLogin}>
-              <Form.Item label="Email" validateStatus={fieldErrors.email ? "error" : ""} help={fieldErrors.email}>
+              <Form.Item label="Email" validateStatus={fieldErrors.email ? "error" : undefined} help={fieldErrors.email}>
                 <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="mette@hansen.dk" />
               </Form.Item>
 
-              {serverError && <Alert title={serverError} type="error" />}
+              {serverError && <Alert title={serverError} type="error" style={{ marginBottom: "16px" }} />}
 
               <Flex vertical gap="middle" align="center">
                 <Button type="primary" htmlType="submit" loading={loading}>
@@ -66,8 +66,8 @@ function LoginPage() {
               </Flex>
             </Form>
 
-            <Flex vertical gap="middle" align="center">
-              <p style={{ marginBottom: "10px" }}>
+            <Flex vertical gap="middle" align="center" style={{ marginTop: "20px" }}>
+              <p>
                 New user? <Link to="/create-account">Sign up here!</Link>
               </p>
               <Link to="/admin">Go to admin</Link>
