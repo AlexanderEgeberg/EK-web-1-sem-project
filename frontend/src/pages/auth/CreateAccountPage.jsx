@@ -1,4 +1,4 @@
-import { Input, Select, Button, Row, Col, Flex, Alert } from "antd";
+import { Form, Input, Select, Alert, Button, Row, Col, Flex } from "antd";
 import img from "./../../assets/pexels-photo-by-lisa-fotios.png";
 import { useNavigate, Link } from "react-router";
 import { useState } from "react";
@@ -27,9 +27,7 @@ function CreateAccountPage() {
     return errors;
   }
 
-  async function handleCreate(event) {
-    event.preventDefault();
-
+  async function handleCreate() {
     // 1. Tjek felterne i frontenden
     const errors = validate();
     setFieldErrors(errors);
@@ -56,60 +54,55 @@ function CreateAccountPage() {
   return (
     <>
       <Row gutter={[24, 24]} align="middle">
-        <Col span={12} xs={24} md={12}>
+        <Col xs={24} md={12}>
           <img src={img} alt="Hero.png" style={{ width: "100%", height: "auto" }}></img>
         </Col>
-        <Col span={12} xs={24} md={12}>
-          <Flex vertical style={{ marginInline: "100px" }}>
+        <Col xs={24} md={12}>
+          <Flex vertical gap="middle" style={{ marginInline: "100px" }}>
             <h1>FestiPlan</h1>
             <h2>Create Account</h2>
+            <Alert title="Login is not secure" type="info" style={{ marginBottom: "20px" }} />
 
-            <form onSubmit={handleCreate}>
-              <Flex vertical gap="middle">
-                <label htmlFor="firstName">
-                  First Name
-                  <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} status={fieldErrors.firstName ? "error" : ""} type="text" placeholder="Mette" />
-                  {fieldErrors.firstName && <p style={{ color: "red" }}>{fieldErrors.firstName}</p>}
-                </label>
+            <Form layout="vertical" onFinish={handleCreate}>
+              <Form.Item label="First Name" validateStatus={fieldErrors.firstName ? "error" : undefined} help={fieldErrors.firstName}>
+                <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} type="text" placeholder="Mette" />
+              </Form.Item>
 
-                <label>
-                  Last name
-                  <Input value={lastName} onChange={(e) => setLastName(e.target.value)} status={fieldErrors.lastName ? "error" : ""} type="text" placeholder="Hansen" />
-                  {fieldErrors.lastName && <p style={{ color: "red" }}>{fieldErrors.lastName}</p>}
-                </label>
+              <Form.Item label="Last Name" validateStatus={fieldErrors.lastName ? "error" : undefined} help={fieldErrors.lastName}>
+                <Input value={lastName} onChange={(e) => setLastName(e.target.value)} type="text" placeholder="Hansen" />
+              </Form.Item>
 
-                <label>
-                  Email
-                  <Input value={email} onChange={(e) => setEmail(e.target.value)} status={fieldErrors.email ? "error" : ""} type="text" placeholder="mette@hansen.dk" />
-                  {fieldErrors.email && <p style={{ color: "red" }}>{fieldErrors.email}</p>}
-                </label>
+              <Form.Item label="Email" validateStatus={fieldErrors.email ? "error" : undefined} help={fieldErrors.email}>
+                <Input value={email} onChange={(e) => setEmail(e.target.value)} type="text" placeholder="mette@hansen.dk" />
+              </Form.Item>
 
-                <label htmlFor="type">
-                  Ticket Type
-                  <Select
-                    value={wristbandId}
-                    onChange={(value) => setWristbandId(value)}
-                    style={{ width: "100%" }}
-                    options={[
-                      { value: 1, label: "Partout - Thu-Sat" },
-                      { value: 2, label: "Wednesday - One Day Ticket" },
-                      { value: 3, label: "Thursday - One Day Ticket" },
-                      { value: 4, label: "Friday - One Day Ticket" },
-                      { value: 5, label: "Saturday - One Day Ticket" },
-                    ]}
-                  />
-                </label>
+              <Form.Item label="Ticket Type">
+                <Select
+                  value={wristbandId}
+                  onChange={(value) => setWristbandId(value)}
+                  style={{ width: "100%" }}
+                  options={[
+                    { value: 1, label: "Partout - Thu-Sat" },
+                    { value: 2, label: "Wednesday - One Day Ticket" },
+                    { value: 3, label: "Thursday - One Day Ticket" },
+                    { value: 4, label: "Friday - One Day Ticket" },
+                    { value: 5, label: "Saturday - One Day Ticket" },
+                  ]}
+                />
+              </Form.Item>
 
-                {serverError && <Alert title={serverError} type="error" />}
-
+              {serverError && <Alert title={serverError} type="error" style={{ marginBottom: "16px" }} />}
+              <Flex vertical align="center" gap="middle">
                 <Button type="primary" htmlType="submit" loading={loading}>
                   Create Account
                 </Button>
               </Flex>
-            </form>
-            <p>
-              Already have an account? <Link to="/login">Log in here</Link>
-            </p>
+            </Form>
+            <Flex vertical align="center" style={{ marginTop: "25px" }}>
+              <p>
+                Already have an account? <Link to="/login">Log in here</Link>
+              </p>
+            </Flex>
           </Flex>
         </Col>
       </Row>
