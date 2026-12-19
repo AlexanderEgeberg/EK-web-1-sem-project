@@ -221,4 +221,24 @@ async function removeFromProgram(guestId, concertId) {
   }
 }
 
-export { login, createUser, getArtists, getArtist, createArtist, updateArtist, deleteArtist, addGenreToArtist, removeGenreFromArtist, getGenres, getStages, getConcert, createConcert, updateConcert, deleteConcert, getConcerts, getProgram, addToProgram, removeFromProgram };
+export {
+  login,
+  createUser,
+  getArtists,
+  getArtist,
+  createArtist,
+  updateArtist,
+  deleteArtist,
+  addGenreToArtist,
+  removeGenreFromArtist,
+  getGenres,
+  getStages,
+  getConcert,
+  createConcert,
+  updateConcert,
+  deleteConcert,
+  getConcerts,
+  getProgram,
+  addToProgram,
+  removeFromProgram,
+};
