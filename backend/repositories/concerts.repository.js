@@ -1,7 +1,9 @@
 import { pool } from "../db.js";
 
-export async function getAll() {
-  const result = await pool.query(/*sql*/ `select concerts.id,
+//search finder koncerter hvor artistens navn indeholder teksten (uden forskel på store/små bogstaver)
+export async function getAll(search = "") {
+  const result = await pool.query(
+    /*sql*/ `select concerts.id,
       concerts.artist_id,
       concerts.stage_id,
       concerts.starts_at,
@@ -11,7 +13,10 @@ export async function getAll() {
     from concerts
     join artists on concerts.artist_id = artists.id
     join stages on concerts.stage_id = stages.id
-    order by concerts.starts_at`);
+    where artists.name ILIKE $1
+    order by concerts.starts_at`,
+    [`%${search}%`],
+  );
 
   return result.rows;
 }
