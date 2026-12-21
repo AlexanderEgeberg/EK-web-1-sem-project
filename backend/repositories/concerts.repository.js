@@ -1,6 +1,5 @@
 import { pool } from "../db.js";
 
-//search finder koncerter hvor artistens navn indeholder teksten (uden forskel på store/små bogstaver)
 export async function getAll(search = "") {
   const result = await pool.query(
     /*sql*/ `select concerts.id,
