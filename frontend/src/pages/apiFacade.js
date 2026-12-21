@@ -181,9 +181,15 @@ async function deleteConcert(id) {
   }
 }
 
-//henter koncerter med artist, scene og genrer. search filtrerer på artistens navn
-async function getConcerts(search = "") {
-  const response = await fetch(`${API_URL}/concerts?search=${search}`);
+//henter koncerter med artist, scene og genrer. search filtrerer på artistens navn, date (YYYY-MM-DD) på dagen
+async function getConcerts(search = "", date = null, limit = 6, offset = 0) {
+  const params = new URLSearchParams({ search, limit, offset });
+
+  if (date) {
+    params.set("date", date);
+  }
+
+  const response = await fetch(`${API_URL}/concerts?${params}`);
 
   if (!response.ok) {
     throw new Error("Problem fetching concerts");

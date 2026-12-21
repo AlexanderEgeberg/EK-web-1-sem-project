@@ -1,6 +1,6 @@
 import { pool } from "../db.js";
 
-export async function getAll(search = "") {
+export async function getAll(search = "", date = null, limit = 6, offset = 0) {
   const result = await pool.query(
     /*sql*/ `select concerts.id,
       concerts.artist_id,
@@ -13,8 +13,10 @@ export async function getAll(search = "") {
     join artists on concerts.artist_id = artists.id
     join stages on concerts.stage_id = stages.id
     where artists.name ILIKE $1
-    order by concerts.starts_at`,
-    [`%${search}%`],
+      and ($2::date is null or concerts.starts_at::date = $2)
+    order by concerts.starts_at, concerts.id
+    limit $3 offset $4`,
+    [`%${search}%`, date, limit, offset],
   );
 
   return result.rows;
