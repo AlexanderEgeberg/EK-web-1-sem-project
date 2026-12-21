@@ -4,23 +4,11 @@ import { useState } from "react";
 import { Link } from "react-router";
 import useFetch from "../hooks/useFetch.js";
 import { addToProgram, getConcerts, getProgram, removeFromProgram } from "./apiFacade.js";
+import { getDay, getTime } from "../utils.js";
 
 const { Title, Text } = Typography;
 
 const ALL_DAYS = "All Days";
-
-function getDay(date) {
-  const day = new Date(date);
-  const weekday = day.toLocaleDateString("da-DK", { weekday: "long" });
-  return `${weekday} ${day.getDate()}/${day.getMonth() + 1}`;
-}
-
-function getTime(date) {
-  return new Date(date).toLocaleTimeString("da-DK", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 
 function DayFilter({ days, selectedDay, onSelect }) {
   return (
@@ -104,7 +92,9 @@ function ConcertsPage() {
     return (
       <>
         {header}
-        <Spin size="large" />
+        <Flex justify="center" align="center" style={{ minHeight: "100vh" }}>
+          <Spin size="large" />
+        </Flex>
       </>
     );
   }
