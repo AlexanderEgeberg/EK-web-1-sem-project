@@ -82,7 +82,7 @@ function CreateAccountPage() {
                   onChange={(value) => setWristbandId(value)}
                   style={{ width: "100%" }}
                   options={[
-                    { value: 1, label: "Partout - Thu-Sat" },
+                    { value: 1, label: "Partout - Full Week (Sat 26/6 - Sun 4/7)" },
                     { value: 2, label: "Wednesday - One Day Ticket" },
                     { value: 3, label: "Thursday - One Day Ticket" },
                     { value: 4, label: "Friday - One Day Ticket" },
