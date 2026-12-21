@@ -15,7 +15,8 @@ function buildConcert(concert, artistGenres) {
 }
 
 export async function getAll(req, res) {
-  const allConcerts = await concertsRepository.getAll();
+  const { search, date, limit, offset } = req.query;
+  const allConcerts = await concertsRepository.getAll(search, date, limit, offset);
   const artistGenres = await artistGenreRepository.getAll();
 
   const concertsWithGenres = allConcerts.map((concert) =>

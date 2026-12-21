@@ -181,4 +181,70 @@ async function deleteConcert(id) {
   }
 }
 
-export { login, createUser, getArtists, getArtist, createArtist, updateArtist, deleteArtist, addGenreToArtist, removeGenreFromArtist, getGenres, getStages, getConcert, createConcert, updateConcert, deleteConcert };
+//henter koncerter med artist, scene og genrer. search filtrerer på artistens navn, date (YYYY-MM-DD) på dagen
+async function getConcerts(search = "", date = null, limit = 6, offset = 0) {
+  const params = new URLSearchParams({ search, limit, offset });
+
+  if (date) {
+    params.set("date", date);
+  }
+
+  const response = await fetch(`${API_URL}/concerts?${params}`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching concerts");
+  }
+
+  return response.json();
+}
+
+//henter gæstens program (de koncerter gæsten har tilføjet)
+async function getProgram(guestId) {
+  const response = await fetch(`${API_URL}/guests/${guestId}/program`);
+
+  if (!response.ok) {
+    throw new Error("Problem fetching program");
+  }
+
+  return response.json();
+}
+
+//tilføjer en koncert til programmet. Backenden afviser fx overlap, så dens besked sendes videre
+async function addToProgram(guestId, concertId) {
+  const response = await fetch(`${API_URL}/guests/${guestId}/program/${concertId}`, { method: "PUT" });
+
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(typeof data.message === "string" ? data.message : "Could not add concert");
+  }
+}
+
+async function removeFromProgram(guestId, concertId) {
+  const response = await fetch(`${API_URL}/guests/${guestId}/program/${concertId}`, { method: "DELETE" });
+
+  if (!response.ok) {
+    throw new Error("Could not remove concert");
+  }
+}
+
+export {
+  login,
+  createUser,
+  getArtists,
+  getArtist,
+  createArtist,
+  updateArtist,
+  deleteArtist,
+  addGenreToArtist,
+  removeGenreFromArtist,
+  getGenres,
+  getStages,
+  getConcert,
+  createConcert,
+  updateConcert,
+  deleteConcert,
+  getConcerts,
+  getProgram,
+  addToProgram,
+  removeFromProgram,
+};
