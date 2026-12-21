@@ -1,11 +1,12 @@
 import { Form, Input, Alert, Button, Row, Col, Flex } from "antd";
 import img from "./../../assets/pexels-photo-by-lisa-fotios.png";
-import { useNavigate, Link } from "react-router";
+import { useNavigate, useOutletContext, Link } from "react-router";
 import { useState } from "react";
 import { login } from "../apiFacade.js";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const { setUserId } = useOutletContext();
   // Controlled components
   const [email, setEmail] = useState("");
 
@@ -31,7 +32,8 @@ function LoginPage() {
     setLoading(true);
     setServerError(null);
     try {
-      await login(email.trim());
+      const user = await login(email.trim());
+      setUserId(user.id);
       navigate("/concerts");
     } catch (error) {
       setServerError(error.message);

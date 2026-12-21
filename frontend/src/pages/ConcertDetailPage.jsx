@@ -1,6 +1,6 @@
 import { EnvironmentOutlined, HeartFilled, HeartOutlined, LeftOutlined } from "@ant-design/icons";
 import { Alert, Breadcrumb, Button, Col, Flex, Grid, Image, Row, Spin, Tag, Typography, message } from "antd";
-import { Link, useParams } from "react-router";
+import { Link, useOutletContext, useParams } from "react-router";
 import useFetch from "../hooks/useFetch.js";
 import { getDay, getTime } from "../utils.js";
 import { addToProgram, getArtist, getConcert, getProgram, removeFromProgram } from "./apiFacade.js";
@@ -16,7 +16,7 @@ function ConcertDetailPage() {
 
   const [messageApi, contextHolder] = message.useMessage();
 
-  const guestId = localStorage.getItem("userId");
+  const { userId: guestId } = useOutletContext();
 
   const screens = Grid.useBreakpoint();
   const isMobile = !screens.md;

@@ -8,7 +8,6 @@ async function login(email) {
   }
 
   const data = await response.json();
-  localStorage.setItem("userId", data.id);
   return data;
 }
 
@@ -24,7 +23,6 @@ async function createUser(guest) {
   if (!response.ok) {
     throw new Error(typeof data.message === "string" ? data.message : "Could not create user");
   }
-  localStorage.setItem("userId", data.id);
   return data;
 }
 //udkommenteret for at benytte search via backenden

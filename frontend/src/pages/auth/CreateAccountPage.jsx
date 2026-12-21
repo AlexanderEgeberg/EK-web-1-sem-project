@@ -1,11 +1,12 @@
 import { Form, Input, Select, Alert, Button, Row, Col, Flex } from "antd";
 import img from "./../../assets/pexels-photo-by-lisa-fotios.png";
-import { useNavigate, Link } from "react-router";
+import { useNavigate, useOutletContext, Link } from "react-router";
 import { useState } from "react";
 import { createUser } from "../apiFacade.js";
 
 function CreateAccountPage() {
   const navigate = useNavigate();
+  const { setUserId } = useOutletContext();
 
   // Controlled components
   const [firstName, setFirstName] = useState("");
@@ -37,12 +38,13 @@ function CreateAccountPage() {
     setLoading(true);
     setServerError(null);
     try {
-      await createUser({
+      const user = await createUser({
         first_name: firstName.trim(),
         last_name: lastName.trim(),
         email: email.trim(),
         wristband_id: wristbandId,
       });
+      setUserId(user.id);
       navigate("/concerts");
     } catch (error) {
       setServerError(error.message);

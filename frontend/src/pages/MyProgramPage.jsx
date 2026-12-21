@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, Navigate, useOutletContext } from "react-router";
 import {
   Alert,
   Button,
@@ -20,9 +20,6 @@ const { Title, Text } = Typography;
 
 const API_URL = "http://localhost:3000";
 
-// Midlertidig: skal komme fra login, når LoginPage er bygget
-const guestId = 1;
-
 function getDay(date) {
   return new Date(date).toLocaleDateString("en-GB", { weekday: "long" });
 }
@@ -35,6 +32,7 @@ function getTime(date) {
 }
 
 function MyProgramPage() {
+  const { userId: guestId } = useOutletContext();
   const [program, setProgram] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -46,6 +44,8 @@ function MyProgramPage() {
   const isMobile = !screens.md;
 
   useEffect(() => {
+    if (!guestId) return;
+
     async function fetchProgram() {
       try {
         const response = await fetch(`${API_URL}/guests/${guestId}/program`);
@@ -62,7 +62,7 @@ function MyProgramPage() {
     }
 
     fetchProgram();
-  }, []);
+  }, [guestId]);
 
   async function removeConcert(concertId) {
     try {
@@ -88,6 +88,8 @@ function MyProgramPage() {
   const days = allDays.filter((day, index) => day !== allDays[index - 1]);
 
   const shownDays = selectedDay === "All Days" ? days : [selectedDay];
+
+  if (!guestId) return <Navigate to="/login" replace />;
 
   if (loading) return <Spin size="large" />;
 
