@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import img from "../assets/pexels-photo-by-lisa-fotios.png";
 import useFetch from "../hooks/useFetch.js";
 import { addToProgram, getConcerts, getProgram, removeFromProgram } from "./apiFacade.js";
+import { getTime, getWeekday } from "../utils.js";
 
 const { Title, Text } = Typography;
 
@@ -19,14 +20,6 @@ const DAYS = [
   { label: "Friday 2/7", date: "2027-07-02" },
   { label: "Saturday 3/7", date: "2027-07-03" },
 ];
-
-function getWeekday(date) {
-  return new Date(date).toLocaleDateString("en-GB", { weekday: "long" });
-}
-
-function getTime(date) {
-  return new Date(date).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-}
 
 function ConcertCard({ concert, isLiked, onToggle }) {
   return (
