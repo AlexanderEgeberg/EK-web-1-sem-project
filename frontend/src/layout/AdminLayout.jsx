@@ -11,7 +11,7 @@ function AdminLayout() {
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
-      <Header links={adminLinks} />
+      <Header links={adminLinks} showAuth={false} />
 
       <Layout.Content style={{ padding }}>
         <Outlet />

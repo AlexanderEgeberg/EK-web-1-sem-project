@@ -1,7 +1,7 @@
 import { HeartFilled, HeartOutlined } from "@ant-design/icons";
 import { Alert, Button, Card, Col, Flex, Grid, Input, Row, Spin, Tag, Typography, message } from "antd";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import img from "../assets/pexels-photo-by-lisa-fotios.png";
 import useFetch from "../hooks/useFetch.js";
 import { addToProgram, getConcerts, getProgram, removeFromProgram } from "./apiFacade.js";
@@ -75,7 +75,7 @@ function ConcertsPage() {
 
   const [messageApi, contextHolder] = message.useMessage();
 
-  const guestId = localStorage.getItem("userId");
+  const { userId: guestId } = useOutletContext();
 
   const screens = Grid.useBreakpoint();
   const isMobile = screens.md === false;
